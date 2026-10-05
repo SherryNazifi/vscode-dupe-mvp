@@ -1,0 +1,46 @@
+{
+  "cat1": {
+    "file": "evaluation-top5-cat1-pairs.jsonl",
+    "total_pairs": 1000,
+    "degenerate": 160,
+    "degenerate_pct": 16.0,
+    "non_degenerate": 840,
+    "non_degenerate_pct": 84.0,
+    "degenerate_side": {
+      "query_only": 44,
+      "candidate_only": 55,
+      "both": 61
+    },
+    "distinct_issues": 917,
+    "distinct_degenerate_issues": 112,
+    "rule_fire_counts_sides": {
+      "R1_empty_body": 6,
+      "R2_title_only": 165,
+      "R3_le5_meaningful_words": 209,
+      "R4_lt25_useful_chars": 139,
+      "R5_unfilled_template": 111
+    }
+  },
+  "cat3": {
+    "file": "evaluation-top5-cat3-pairs.jsonl",
+    "total_pairs": 500,
+    "degenerate": 104,
+    "degenerate_pct": 20.8,
+    "non_degenerate": 396,
+    "non_degenerate_pct": 79.2,
+    "degenerate_side": {
+      "query_only": 20,
+      "candidate_only": 64,
+      "both": 20
+    },
+    "distinct_issues": 456,
+    "distinct_degenerate_issues": 63,
+    "rule_fire_counts_sides": {
+      "R1_empty_body": 1,
+      "R2_title_only": 96,
+      "R3_le5_meaningful_words": 110,
+      "R4_lt25_useful_chars": 75,
+      "R5_unfilled_template": 75
+    }
+  }
+}

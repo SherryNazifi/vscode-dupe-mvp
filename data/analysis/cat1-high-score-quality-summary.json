@@ -1,0 +1,203 @@
+{
+  "threshold": 0.8,
+  "total_cat1_pairs": 1000,
+  "high_score_pairs": 88,
+  "degenerate_high_score": {
+    "n": 37,
+    "pct_of_high": 42.05
+  },
+  "non_degenerate_high_score": {
+    "n": 51,
+    "pct_of_high": 57.95
+  },
+  "score_stats": {
+    "degenerate": {
+      "same_bug_score": {
+        "n": 37,
+        "min": 0.82,
+        "max": 0.99,
+        "mean": 0.9124,
+        "median": 0.92,
+        "stdev": 0.0519
+      },
+      "embedding_score": {
+        "n": 37,
+        "min": 0.4457,
+        "max": 1.0,
+        "mean": 0.6851,
+        "median": 0.6511,
+        "stdev": 0.1612
+      }
+    },
+    "non_degenerate": {
+      "same_bug_score": {
+        "n": 51,
+        "min": 0.81,
+        "max": 0.98,
+        "mean": 0.8896,
+        "median": 0.88,
+        "stdev": 0.0523
+      },
+      "embedding_score": {
+        "n": 51,
+        "min": 0.3946,
+        "max": 0.8978,
+        "mean": 0.6585,
+        "median": 0.6569,
+        "stdev": 0.0872
+      }
+    }
+  },
+  "raw_high_score_rate": {
+    "numerator": 88,
+    "denominator": 1000,
+    "pct": 8.8
+  },
+  "filtered_high_score_rate": {
+    "numerator": 51,
+    "denominator": 840,
+    "pct": 6.07,
+    "degenerate_pairs_excluded_from_all_cat1": 160
+  },
+  "insufficient_information_among_high_score": {
+    "true": 7,
+    "false": 81,
+    "missing": 0,
+    "crosstab": {
+      "insuf_true_degenerate": 7,
+      "insuf_true_non_degenerate": 0,
+      "insuf_false_degenerate": 30,
+      "insuf_false_non_degenerate": 51
+    }
+  },
+  "rule_fire_counts_sides": {
+    "R3_le5_meaningful_words": 53,
+    "R2_title_only": 44,
+    "R4_lt25_useful_chars": 32,
+    "R5_unfilled_template": 33,
+    "R1_empty_body": 2
+  },
+  "thin_but_non_degenerate_high_score": 11,
+  "top10_non_degenerate": [
+    {
+      "query": 327554,
+      "candidate": 323289,
+      "rank": 1,
+      "embedding_score": 0.797589,
+      "same_bug_score": 0.98,
+      "insufficient_information": false,
+      "query_title": "Completely broken translation in code-server",
+      "candidate_title": "Code Server Display Language Broken",
+      "query_meaningful_word_count": 7,
+      "candidate_meaningful_word_count": 10
+    },
+    {
+      "query": 328330,
+      "candidate": 321882,
+      "rank": 1,
+      "embedding_score": 0.791124,
+      "same_bug_score": 0.98,
+      "insufficient_information": false,
+      "query_title": "Local harness doesn't have all tools available when sending first message in new chat in Agents Window",
+      "candidate_title": "Chats created from the Agents window against Local sessions don't get tools in their first message",
+      "query_meaningful_word_count": 123,
+      "candidate_meaningful_word_count": 71
+    },
+    {
+      "query": 327582,
+      "candidate": 322934,
+      "rank": 1,
+      "embedding_score": 0.720046,
+      "same_bug_score": 0.98,
+      "insufficient_information": false,
+      "query_title": "Chats system model - tracker issue",
+      "candidate_title": "Communicate session and chat model through clear UI structure",
+      "query_meaningful_word_count": 112,
+      "candidate_meaningful_word_count": 189
+    },
+    {
+      "query": 327216,
+      "candidate": 324645,
+      "rank": 2,
+      "embedding_score": 0.687738,
+      "same_bug_score": 0.97,
+      "insufficient_information": false,
+      "query_title": "Slash commands (e.g. /chronicle, plugin skills) not listed in AHP until first message \u2014 regression",
+      "candidate_title": "Agent Host: runtime slash commands (e.g. /chronicle) don't autocomplete in the new-session composer",
+      "query_meaningful_word_count": 167,
+      "candidate_meaningful_word_count": 98
+    },
+    {
+      "query": 327135,
+      "candidate": 323690,
+      "rank": 2,
+      "embedding_score": 0.851689,
+      "same_bug_score": 0.96,
+      "insufficient_information": false,
+      "query_title": "Language model unavailable",
+      "candidate_title": "Language model unavailable",
+      "query_meaningful_word_count": 10,
+      "candidate_meaningful_word_count": 6
+    },
+    {
+      "query": 327216,
+      "candidate": 321934,
+      "rank": 3,
+      "embedding_score": 0.684522,
+      "same_bug_score": 0.96,
+      "insufficient_information": false,
+      "query_title": "Slash commands (e.g. /chronicle, plugin skills) not listed in AHP until first message \u2014 regression",
+      "candidate_title": "AH code completion does not show plugin slash commands until first request",
+      "query_meaningful_word_count": 167,
+      "candidate_meaningful_word_count": 33
+    },
+    {
+      "query": 328277,
+      "candidate": 325069,
+      "rank": 3,
+      "embedding_score": 0.564798,
+      "same_bug_score": 0.96,
+      "insufficient_information": false,
+      "query_title": "Changing the reasoning effort causes overwrite of provider entry in chatLanguageModels.json",
+      "candidate_title": "Custom chat model settings collide when multiple providers expose the same model id",
+      "query_meaningful_word_count": 22,
+      "candidate_meaningful_word_count": 188
+    },
+    {
+      "query": 327135,
+      "candidate": 322132,
+      "rank": 1,
+      "embedding_score": 0.897774,
+      "same_bug_score": 0.95,
+      "insufficient_information": false,
+      "query_title": "Language model unavailable",
+      "candidate_title": "Language model unavailable",
+      "query_meaningful_word_count": 10,
+      "candidate_meaningful_word_count": 7
+    },
+    {
+      "query": 327622,
+      "candidate": 323182,
+      "rank": 2,
+      "embedding_score": 0.635736,
+      "same_bug_score": 0.95,
+      "insufficient_information": false,
+      "query_title": "Chat function",
+      "candidate_title": "Getting error in co-pilot chat - 'Language Model Unavailable'",
+      "query_meaningful_word_count": 26,
+      "candidate_meaningful_word_count": 17
+    },
+    {
+      "query": 327364,
+      "candidate": 320335,
+      "rank": 1,
+      "embedding_score": 0.69511,
+      "same_bug_score": 0.94,
+      "insufficient_information": false,
+      "query_title": "[Bug] `chat.sessionSync.enabled` cannot be enabled in `1.131.0-insider`, due to purported organisation-instituted restrictions, despite no organisational accounts added.",
+      "candidate_title": "Can't turn on Chat Session Sync (`chat.sessionSync.enabled`)",
+      "query_meaningful_word_count": 106,
+      "candidate_meaningful_word_count": 65
+    }
+  ]
+}
