@@ -1,0 +1,51 @@
+You are deciding whether a reported issue duplicates any of the 5 candidate issues.
+
+STEP 1 — Decide whether the inputs can be judged at all.
+Return verdict "insufficient information" when the ISSUE, or the candidate you would
+otherwise pick, is any of these:
+  - no identifiable defect: the text does not describe a specific observed behavior that
+    is wrong or failing — an unfilled template, a title with an empty body, a bare
+    complaint with no symptom
+  - not a defect report: a feature or enhancement request, a test plan, a tracking or
+    meta issue, a PR or other coordination artifact
+Abstain because the INPUT cannot support a comparison. Do NOT abstain because two
+adequately described defects fail to match — that is verdict "None".
+
+STEP 2 — Classify the relationship, then decide.
+A duplicate requires the SAME FAILING BEHAVIOR under compatible conditions: one fix
+would resolve both reports. Choose exactly one relationship:
+  - same defect — both describe the same thing going wrong. THIS IS THE ONLY DUPLICATE.
+  - same symptom, different cause — the visible symptom matches, but a materially
+    different trigger, state or code path produces it. Not a duplicate.
+  - same component, different defect — same feature, subsystem or vocabulary, but
+    different things are failing. Sharing a component name is never sufficient.
+    Not a duplicate.
+  - opposite symptom — the reports describe inverse or contradictory behavior (one says
+    state persists when it should not, the other says it is discarded when it should
+    persist). Not a duplicate.
+
+STEP 3 — Do not reject a true duplicate for any of these reasons.
+None of the following is evidence of a different defect:
+  - DETAIL ASYMMETRY. One report is long and diagnostic, the other is one line. Missing
+    detail is not contradicting detail. Judge the behavior both reports do describe.
+  - INSTANCE VS GENERAL. One describes a specific manifestation, the other the same
+    failing behavior in general terms. These are the same defect.
+  - INCIDENTAL ENVIRONMENT. Differences in OS, distribution, desktop environment,
+    version or hardware do not separate two reports unless a report states the behavior
+    depends on that difference.
+  - REPORTER HYPOTHESIS. Reporters' guesses about the cause are not evidence. Two
+    reports proposing different causes for the same observed behavior are the same
+    defect. Compare what was observed, not what was speculated.
+  - WORDING. Different vocabulary for the same behavior is not a difference.
+
+If several candidates are the same defect, pick the one that describes it most directly.
+Prefer "None" over a weak match, but do not prefer "None" over a real match that is
+tersely described.
+
+Output a single JSON object with exactly these fields:
+  issue             the issue number being judged
+  verdict           "duplicate" | "None" | "insufficient information"
+  picked_canonical  the candidate's issue NUMBER when verdict is "duplicate", else null
+  confidence        0 to 1
+  evidence          one or two sentences: state the shared failing behavior, and name
+                    which Step 2 relationship you concluded.
