@@ -1,0 +1,615 @@
+{
+  "thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "truth_queries_total": 67,
+  "variants": {
+    "none": {
+      "population": {
+        "cat1_pairs": 1000,
+        "cat1_queries": 200,
+        "cat3_pairs": 500,
+        "cat3_queries": 100,
+        "cat3_true_pairs": 67,
+        "cat1_pairs_dropped": 0,
+        "cat3_pairs_dropped": 0,
+        "cat3_true_pairs_dropped": 0
+      },
+      "cat1": {
+        "0.50": {
+          "pairs": 1000,
+          "fp_pairs": 154,
+          "fp_pair_rate": 15.4,
+          "queries": 200,
+          "queries_with_fp": 85,
+          "query_fp_rate": 42.5,
+          "fp_pair_rate_absolute": 15.4,
+          "query_fp_rate_absolute": 42.5
+        },
+        "0.60": {
+          "pairs": 1000,
+          "fp_pairs": 142,
+          "fp_pair_rate": 14.2,
+          "queries": 200,
+          "queries_with_fp": 81,
+          "query_fp_rate": 40.5,
+          "fp_pair_rate_absolute": 14.2,
+          "query_fp_rate_absolute": 40.5
+        },
+        "0.70": {
+          "pairs": 1000,
+          "fp_pairs": 127,
+          "fp_pair_rate": 12.7,
+          "queries": 200,
+          "queries_with_fp": 75,
+          "query_fp_rate": 37.5,
+          "fp_pair_rate_absolute": 12.7,
+          "query_fp_rate_absolute": 37.5
+        },
+        "0.75": {
+          "pairs": 1000,
+          "fp_pairs": 109,
+          "fp_pair_rate": 10.9,
+          "queries": 200,
+          "queries_with_fp": 65,
+          "query_fp_rate": 32.5,
+          "fp_pair_rate_absolute": 10.9,
+          "query_fp_rate_absolute": 32.5
+        },
+        "0.80": {
+          "pairs": 1000,
+          "fp_pairs": 88,
+          "fp_pair_rate": 8.8,
+          "queries": 200,
+          "queries_with_fp": 52,
+          "query_fp_rate": 26.0,
+          "fp_pair_rate_absolute": 8.8,
+          "query_fp_rate_absolute": 26.0
+        },
+        "0.85": {
+          "pairs": 1000,
+          "fp_pairs": 68,
+          "fp_pair_rate": 6.8,
+          "queries": 200,
+          "queries_with_fp": 40,
+          "query_fp_rate": 20.0,
+          "fp_pair_rate_absolute": 6.8,
+          "query_fp_rate_absolute": 20.0
+        },
+        "0.90": {
+          "pairs": 1000,
+          "fp_pairs": 45,
+          "fp_pair_rate": 4.5,
+          "queries": 200,
+          "queries_with_fp": 27,
+          "query_fp_rate": 13.5,
+          "fp_pair_rate_absolute": 4.5,
+          "query_fp_rate_absolute": 13.5
+        },
+        "0.95": {
+          "pairs": 1000,
+          "fp_pairs": 22,
+          "fp_pair_rate": 2.2,
+          "queries": 200,
+          "queries_with_fp": 14,
+          "query_fp_rate": 7.0,
+          "fp_pair_rate_absolute": 2.2,
+          "query_fp_rate_absolute": 7.0
+        }
+      },
+      "cat3": {
+        "0.50": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 171,
+          "tp": 59,
+          "fp": 112,
+          "precision": 0.345,
+          "recall_at5": 0.8806,
+          "recall_absolute": 0.8806,
+          "f1": 0.4958
+        },
+        "0.60": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 164,
+          "tp": 59,
+          "fp": 105,
+          "precision": 0.3598,
+          "recall_at5": 0.8806,
+          "recall_absolute": 0.8806,
+          "f1": 0.5108
+        },
+        "0.70": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 151,
+          "tp": 59,
+          "fp": 92,
+          "precision": 0.3907,
+          "recall_at5": 0.8806,
+          "recall_absolute": 0.8806,
+          "f1": 0.5413
+        },
+        "0.75": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 139,
+          "tp": 57,
+          "fp": 82,
+          "precision": 0.4101,
+          "recall_at5": 0.8507,
+          "recall_absolute": 0.8507,
+          "f1": 0.5534
+        },
+        "0.80": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 129,
+          "tp": 54,
+          "fp": 75,
+          "precision": 0.4186,
+          "recall_at5": 0.806,
+          "recall_absolute": 0.806,
+          "f1": 0.551
+        },
+        "0.85": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 106,
+          "tp": 48,
+          "fp": 58,
+          "precision": 0.4528,
+          "recall_at5": 0.7164,
+          "recall_absolute": 0.7164,
+          "f1": 0.5549
+        },
+        "0.90": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 73,
+          "tp": 41,
+          "fp": 32,
+          "precision": 0.5616,
+          "recall_at5": 0.6119,
+          "recall_absolute": 0.6119,
+          "f1": 0.5857
+        },
+        "0.95": {
+          "pairs": 500,
+          "queries": 100,
+          "queries_with_truth": 67,
+          "true_pairs_available": 67,
+          "flagged_pairs": 49,
+          "tp": 33,
+          "fp": 16,
+          "precision": 0.6735,
+          "recall_at5": 0.4925,
+          "recall_absolute": 0.4925,
+          "f1": 0.569
+        }
+      }
+    },
+    "both_sides": {
+      "population": {
+        "cat1_pairs": 840,
+        "cat1_queries": 178,
+        "cat3_pairs": 396,
+        "cat3_queries": 92,
+        "cat3_true_pairs": 56,
+        "cat1_pairs_dropped": 160,
+        "cat3_pairs_dropped": 104,
+        "cat3_true_pairs_dropped": 11
+      },
+      "cat1": {
+        "0.50": {
+          "pairs": 840,
+          "fp_pairs": 109,
+          "fp_pair_rate": 12.98,
+          "queries": 178,
+          "queries_with_fp": 68,
+          "query_fp_rate": 38.2,
+          "fp_pair_rate_absolute": 10.9,
+          "query_fp_rate_absolute": 34.0
+        },
+        "0.60": {
+          "pairs": 840,
+          "fp_pairs": 98,
+          "fp_pair_rate": 11.67,
+          "queries": 178,
+          "queries_with_fp": 64,
+          "query_fp_rate": 35.96,
+          "fp_pair_rate_absolute": 9.8,
+          "query_fp_rate_absolute": 32.0
+        },
+        "0.70": {
+          "pairs": 840,
+          "fp_pairs": 85,
+          "fp_pair_rate": 10.12,
+          "queries": 178,
+          "queries_with_fp": 59,
+          "query_fp_rate": 33.15,
+          "fp_pair_rate_absolute": 8.5,
+          "query_fp_rate_absolute": 29.5
+        },
+        "0.75": {
+          "pairs": 840,
+          "fp_pairs": 68,
+          "fp_pair_rate": 8.1,
+          "queries": 178,
+          "queries_with_fp": 49,
+          "query_fp_rate": 27.53,
+          "fp_pair_rate_absolute": 6.8,
+          "query_fp_rate_absolute": 24.5
+        },
+        "0.80": {
+          "pairs": 840,
+          "fp_pairs": 51,
+          "fp_pair_rate": 6.07,
+          "queries": 178,
+          "queries_with_fp": 36,
+          "query_fp_rate": 20.22,
+          "fp_pair_rate_absolute": 5.1,
+          "query_fp_rate_absolute": 18.0
+        },
+        "0.85": {
+          "pairs": 840,
+          "fp_pairs": 36,
+          "fp_pair_rate": 4.29,
+          "queries": 178,
+          "queries_with_fp": 27,
+          "query_fp_rate": 15.17,
+          "fp_pair_rate_absolute": 3.6,
+          "query_fp_rate_absolute": 13.5
+        },
+        "0.90": {
+          "pairs": 840,
+          "fp_pairs": 23,
+          "fp_pair_rate": 2.74,
+          "queries": 178,
+          "queries_with_fp": 17,
+          "query_fp_rate": 9.55,
+          "fp_pair_rate_absolute": 2.3,
+          "query_fp_rate_absolute": 8.5
+        },
+        "0.95": {
+          "pairs": 840,
+          "fp_pairs": 9,
+          "fp_pair_rate": 1.07,
+          "queries": 178,
+          "queries_with_fp": 7,
+          "query_fp_rate": 3.93,
+          "fp_pair_rate_absolute": 0.9,
+          "query_fp_rate_absolute": 3.5
+        }
+      },
+      "cat3": {
+        "0.50": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 131,
+          "tp": 49,
+          "fp": 82,
+          "precision": 0.374,
+          "recall_at5": 0.875,
+          "recall_absolute": 0.7313,
+          "f1": 0.5241
+        },
+        "0.60": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 125,
+          "tp": 49,
+          "fp": 76,
+          "precision": 0.392,
+          "recall_at5": 0.875,
+          "recall_absolute": 0.7313,
+          "f1": 0.5414
+        },
+        "0.70": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 113,
+          "tp": 49,
+          "fp": 64,
+          "precision": 0.4336,
+          "recall_at5": 0.875,
+          "recall_absolute": 0.7313,
+          "f1": 0.5799
+        },
+        "0.75": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 104,
+          "tp": 48,
+          "fp": 56,
+          "precision": 0.4615,
+          "recall_at5": 0.8571,
+          "recall_absolute": 0.7164,
+          "f1": 0.6
+        },
+        "0.80": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 97,
+          "tp": 46,
+          "fp": 51,
+          "precision": 0.4742,
+          "recall_at5": 0.8214,
+          "recall_absolute": 0.6866,
+          "f1": 0.6013
+        },
+        "0.85": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 79,
+          "tp": 41,
+          "fp": 38,
+          "precision": 0.519,
+          "recall_at5": 0.7321,
+          "recall_absolute": 0.6119,
+          "f1": 0.6074
+        },
+        "0.90": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 54,
+          "tp": 34,
+          "fp": 20,
+          "precision": 0.6296,
+          "recall_at5": 0.6071,
+          "recall_absolute": 0.5075,
+          "f1": 0.6182
+        },
+        "0.95": {
+          "pairs": 396,
+          "queries": 92,
+          "queries_with_truth": 56,
+          "true_pairs_available": 56,
+          "flagged_pairs": 36,
+          "tp": 26,
+          "fp": 10,
+          "precision": 0.7222,
+          "recall_at5": 0.4643,
+          "recall_absolute": 0.3881,
+          "f1": 0.5652
+        }
+      }
+    },
+    "query_only": {
+      "population": {
+        "cat1_pairs": 895,
+        "cat1_queries": 179,
+        "cat3_pairs": 460,
+        "cat3_queries": 92,
+        "cat3_true_pairs": 60,
+        "cat1_pairs_dropped": 105,
+        "cat3_pairs_dropped": 40,
+        "cat3_true_pairs_dropped": 7
+      },
+      "cat1": {
+        "0.50": {
+          "pairs": 895,
+          "fp_pairs": 123,
+          "fp_pair_rate": 13.74,
+          "queries": 179,
+          "queries_with_fp": 70,
+          "query_fp_rate": 39.11,
+          "fp_pair_rate_absolute": 12.3,
+          "query_fp_rate_absolute": 35.0
+        },
+        "0.60": {
+          "pairs": 895,
+          "fp_pairs": 112,
+          "fp_pair_rate": 12.51,
+          "queries": 179,
+          "queries_with_fp": 66,
+          "query_fp_rate": 36.87,
+          "fp_pair_rate_absolute": 11.2,
+          "query_fp_rate_absolute": 33.0
+        },
+        "0.70": {
+          "pairs": 895,
+          "fp_pairs": 98,
+          "fp_pair_rate": 10.95,
+          "queries": 179,
+          "queries_with_fp": 61,
+          "query_fp_rate": 34.08,
+          "fp_pair_rate_absolute": 9.8,
+          "query_fp_rate_absolute": 30.5
+        },
+        "0.75": {
+          "pairs": 895,
+          "fp_pairs": 80,
+          "fp_pair_rate": 8.94,
+          "queries": 179,
+          "queries_with_fp": 51,
+          "query_fp_rate": 28.49,
+          "fp_pair_rate_absolute": 8.0,
+          "query_fp_rate_absolute": 25.5
+        },
+        "0.80": {
+          "pairs": 895,
+          "fp_pairs": 61,
+          "fp_pair_rate": 6.82,
+          "queries": 179,
+          "queries_with_fp": 38,
+          "query_fp_rate": 21.23,
+          "fp_pair_rate_absolute": 6.1,
+          "query_fp_rate_absolute": 19.0
+        },
+        "0.85": {
+          "pairs": 895,
+          "fp_pairs": 45,
+          "fp_pair_rate": 5.03,
+          "queries": 179,
+          "queries_with_fp": 29,
+          "query_fp_rate": 16.2,
+          "fp_pair_rate_absolute": 4.5,
+          "query_fp_rate_absolute": 14.5
+        },
+        "0.90": {
+          "pairs": 895,
+          "fp_pairs": 29,
+          "fp_pair_rate": 3.24,
+          "queries": 179,
+          "queries_with_fp": 19,
+          "query_fp_rate": 10.61,
+          "fp_pair_rate_absolute": 2.9,
+          "query_fp_rate_absolute": 9.5
+        },
+        "0.95": {
+          "pairs": 895,
+          "fp_pairs": 10,
+          "fp_pair_rate": 1.12,
+          "queries": 179,
+          "queries_with_fp": 8,
+          "query_fp_rate": 4.47,
+          "fp_pair_rate_absolute": 1.0,
+          "query_fp_rate_absolute": 4.0
+        }
+      },
+      "cat3": {
+        "0.50": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 155,
+          "tp": 53,
+          "fp": 102,
+          "precision": 0.3419,
+          "recall_at5": 0.8833,
+          "recall_absolute": 0.791,
+          "f1": 0.493
+        },
+        "0.60": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 148,
+          "tp": 53,
+          "fp": 95,
+          "precision": 0.3581,
+          "recall_at5": 0.8833,
+          "recall_absolute": 0.791,
+          "f1": 0.5096
+        },
+        "0.70": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 136,
+          "tp": 53,
+          "fp": 83,
+          "precision": 0.3897,
+          "recall_at5": 0.8833,
+          "recall_absolute": 0.791,
+          "f1": 0.5408
+        },
+        "0.75": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 124,
+          "tp": 51,
+          "fp": 73,
+          "precision": 0.4113,
+          "recall_at5": 0.85,
+          "recall_absolute": 0.7612,
+          "f1": 0.5543
+        },
+        "0.80": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 115,
+          "tp": 48,
+          "fp": 67,
+          "precision": 0.4174,
+          "recall_at5": 0.8,
+          "recall_absolute": 0.7164,
+          "f1": 0.5486
+        },
+        "0.85": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 95,
+          "tp": 43,
+          "fp": 52,
+          "precision": 0.4526,
+          "recall_at5": 0.7167,
+          "recall_absolute": 0.6418,
+          "f1": 0.5548
+        },
+        "0.90": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 64,
+          "tp": 36,
+          "fp": 28,
+          "precision": 0.5625,
+          "recall_at5": 0.6,
+          "recall_absolute": 0.5373,
+          "f1": 0.5806
+        },
+        "0.95": {
+          "pairs": 460,
+          "queries": 92,
+          "queries_with_truth": 60,
+          "true_pairs_available": 60,
+          "flagged_pairs": 43,
+          "tp": 28,
+          "fp": 15,
+          "precision": 0.6512,
+          "recall_at5": 0.4667,
+          "recall_absolute": 0.4179,
+          "f1": 0.5437
+        }
+      }
+    }
+  }
+}
