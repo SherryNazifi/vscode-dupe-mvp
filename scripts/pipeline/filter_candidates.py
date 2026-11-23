@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 
@@ -15,8 +17,8 @@ import json
 
 CONF_MIN = 0.8
 NEAR_EMPTY_CHARS = 25          # non-whitespace chars below this = near-empty
-JUDGED_FILE = "judged_armA.jsonl"
-OUT_FILE = "candidates_filtered_armA.jsonl"
+JUDGED_FILE = data_path("judged_armA.jsonl")
+OUT_FILE = data_path("candidates_filtered_armA.jsonl")
 
 
 def load_docs(path):
@@ -34,8 +36,8 @@ def near_empty(txt):
     return len("".join((txt or "").split())) < NEAR_EMPTY_CHARS
 
 
-docs1 = load_docs("norm-pile1.jsonl")
-docs2 = load_docs("norm-pile2.jsonl")
+docs1 = load_docs(data_path("norm-pile1.jsonl"))
+docs2 = load_docs(data_path("norm-pile2.jsonl"))
 
 yes = []
 with open(JUDGED_FILE) as f:

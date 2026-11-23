@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 from normalize_core import clean_body, is_near_empty
@@ -38,7 +40,7 @@ def normalize_file(infile: str, outfile: str):
     return written, near_empty
 
 
-for src, dst in [("pile1.jsonl", "norm-pile1.jsonl"),
-                 ("pile2.jsonl", "norm-pile2.jsonl")]:
+for src, dst in [(data_path("pile1.jsonl"), data_path("norm-pile1.jsonl")),
+                 (data_path("pile2.jsonl"), data_path("norm-pile2.jsonl"))]:
     written, near_empty = normalize_file(src, dst)
     print(f"{dst}: {written} issues written  ({near_empty} empty/near-empty bodies -> kept title only)")

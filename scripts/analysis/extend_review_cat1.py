@@ -25,12 +25,15 @@ Usage:
 import argparse
 import json
 import os
+import sys
 import random
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 
-REVIEW = os.path.join(DATA, "review-cat1-evaluation-top5.jsonl")
+REVIEW = data_path("review-cat1-evaluation-top5.jsonl")
 URL = "https://github.com/microsoft/vscode/issues/{}"
 QUERY_DOC_CAP = 2500
 PICKED_DOC_CAP = 1200
@@ -60,17 +63,17 @@ def main():
         original_lines = [l for l in fh if l.strip()]
     existing = {json.loads(l)["issue"] for l in original_lines}
 
-    judge = [r for r in load_jsonl(os.path.join(DATA, "evaluation-top5.jsonl"))
+    judge = [r for r in load_jsonl(data_path("evaluation-top5.jsonl"))
              if r["category"] == 1]
     flagged = [r for r in judge if r.get("picked_canonical") is not None]
     todo = [r for r in flagged if r["issue"] not in existing]
 
     pairs = {}
-    for p in load_jsonl(os.path.join(DATA, "evaluation-top5-cat1-pairs.jsonl")):
+    for p in load_jsonl(data_path("evaluation-top5-cat1-pairs.jsonl")):
         pairs[(p["query"], p["candidate"])] = p
 
-    qdocs, qtitles = docs_and_titles(os.path.join(DATA, "norm-eval-cat1.jsonl"))
-    cdocs, ctitles = docs_and_titles(os.path.join(DATA, "norm-pile2.jsonl"))
+    qdocs, qtitles = docs_and_titles(data_path("norm-eval-cat1.jsonl"))
+    cdocs, ctitles = docs_and_titles(data_path("norm-pile2.jsonl"))
 
     rows, missing_pair = [], []
     for r in todo:

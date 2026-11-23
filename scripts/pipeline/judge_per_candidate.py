@@ -12,6 +12,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 
 import os, sys, json, time
@@ -23,9 +25,9 @@ load_dotenv()
 client = OpenAI()
 
 MODEL     = "gpt-5.4-mini"
-IN_FILE   = "evaluation-candidates.jsonl"
+IN_FILE   = data_path("evaluation-candidates.jsonl")
 CATEGORY  = int(sys.argv[1]) if len(sys.argv) > 1 else 3   # 3 = known_canonical_query
-OUT_FILE  = f"evaluation-top5-cat{CATEGORY}-pairs.jsonl"
+OUT_FILE  = data_path(f"evaluation-top5-cat{CATEGORY}-pairs.jsonl")
 TOP_K     = 5
 PROGRESS_EVERY = 25
 QUERY_CHARS = 2500      # truncate long docs to control context/cost
@@ -63,9 +65,9 @@ def load_docs(path):
             out[r["number"]] = r.get("document") or r.get("title") or ""
     return out
 
-p2_docs   = load_docs("norm-pile2.jsonl")      # candidates + cat-4 queries
-p1_docs   = load_docs("norm-pile1.jsonl")      # cat-3 queries
-cat1_docs = load_docs("norm-eval-cat1.jsonl")  # cat-1 queries
+p2_docs   = load_docs(data_path("norm-pile2.jsonl"))      # candidates + cat-4 queries
+p1_docs   = load_docs(data_path("norm-pile1.jsonl"))      # cat-3 queries
+cat1_docs = load_docs(data_path("norm-eval-cat1.jsonl"))  # cat-1 queries
 
 def query_doc(rec):
     cat, num = rec["category"], rec["number"]

@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 from collections import Counter, defaultdict
@@ -28,11 +30,11 @@ from collections import Counter, defaultdict
 #   ground_truth_clean.jsonl  -> buckets_clean.jsonl / reverse_map_clean.jsonl
 import sys
 
-GT_FILE = sys.argv[1] if len(sys.argv) > 1 else "ground_truth.jsonl"
+GT_FILE = data_path(sys.argv[1]) if len(sys.argv) > 1 else data_path("ground_truth.jsonl")
 _suffix = "_clean" if "clean" in _os.path.basename(GT_FILE) else ""
-DOCS = ("norm-pile1.jsonl", "norm-pile2.jsonl")
-BUCKETS_FILE = f"buckets{_suffix}.jsonl"
-REVERSE_FILE = f"reverse_map{_suffix}.jsonl"
+DOCS = (data_path("norm-pile1.jsonl"), data_path("norm-pile2.jsonl"))
+BUCKETS_FILE = data_path(f"buckets{_suffix}.jsonl")
+REVERSE_FILE = data_path(f"reverse_map{_suffix}.jsonl")
 
 TIMELINE_SOURCES = ("timeline", "comment+timeline")
 

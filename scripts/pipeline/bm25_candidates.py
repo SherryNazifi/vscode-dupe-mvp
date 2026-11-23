@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 import bm25s
@@ -25,16 +27,16 @@ def load_tokenized(path):
 
 
 # --- build the BM25 index over pile2 using the pre-tokenized tokens ----------
-pile2_numbers, pile2_tokens = load_tokenized("tokenized-pile2.jsonl")
+pile2_numbers, pile2_tokens = load_tokenized(data_path("tokenized-pile2.jsonl"))
 retriever = bm25s.BM25()
 retriever.index(pile2_tokens)          # tokens already prepared; no bm25s.tokenize
 
 # --- query with each pile1 issue's own token list ----------------------------
-pile1_numbers, pile1_tokens = load_tokenized("tokenized-pile1.jsonl")
+pile1_numbers, pile1_tokens = load_tokenized(data_path("tokenized-pile1.jsonl"))
 k = min(TOP_K, len(pile2_numbers))
 
 written = 0
-with open("bm25-candidates.jsonl", "w") as fout:
+with open(data_path("bm25-candidates.jsonl"), "w") as fout:
     for p1_number, query_tokens in zip(pile1_numbers, pile1_tokens):
         # retrieve expects a batch of queries; wrap this one in a list
         idx, scores = retriever.retrieve([query_tokens], k=k)

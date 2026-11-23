@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 
@@ -15,11 +17,11 @@ import json
 # for every row here. Layout mirrors review-cat1-evaluation-top5.jsonl so the
 # same review workflow applies.
 
-CANDIDATES = "evaluation-candidates.jsonl"
-JUDGED = "evaluation-top20.jsonl"
-QUERY_DOCS = "norm-pile1.jsonl"     # the queried issues
-CAND_DOCS = "norm-pile2.jsonl"      # the retrieval corpus
-OUT_FILE = "review-cat3-evaluation-top20.jsonl"
+CANDIDATES = data_path("evaluation-candidates.jsonl")
+JUDGED = data_path("evaluation-top20.jsonl")
+QUERY_DOCS = data_path("norm-pile1.jsonl")     # the queried issues
+CAND_DOCS = data_path("norm-pile2.jsonl")      # the retrieval corpus
+OUT_FILE = data_path("review-cat3-evaluation-top20.jsonl")
 
 URL = "https://github.com/microsoft/vscode/issues/{}"
 

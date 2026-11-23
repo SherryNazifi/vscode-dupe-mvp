@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json, os, time
 import requests
@@ -12,7 +14,7 @@ load_dotenv()
 TOKEN = os.environ["GITHUB_TOKEN"]
 # Raw timeline pairs only. merge_ground_truth.py combines this with
 # matched_dupes.json to produce ground_truth.jsonl.
-OUTPUT = "timeline_pairs.jsonl"
+OUTPUT = data_path("timeline_pairs.jsonl")
 GRAPHQL_URL = "https://api.github.com/graphql"
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 
@@ -86,7 +88,7 @@ def get_dup_events(owner, repo, number):
     return events
 
 
-with open("pile1.jsonl") as f:
+with open(data_path("pile1.jsonl")) as f:
     issues = [json.loads(l) for l in f]
 
 matched = 0

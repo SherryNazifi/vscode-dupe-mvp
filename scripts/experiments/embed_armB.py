@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 import numpy as np
@@ -19,7 +21,7 @@ load_dotenv()
 MODEL = "text-embedding-3-small"
 BATCH_SIZE = 500
 MAX_TOKENS = 8000
-OUTFILE = "embeddings_armB.npz"
+OUTFILE = data_path("embeddings_armB.npz")
 
 client = OpenAI()
 ENC = tiktoken.get_encoding("cl100k_base")
@@ -44,8 +46,8 @@ def load_pile(path, pile_tag):
     return rows
 
 
-rows = load_pile("canonical-pile1.jsonl", "pile1") + \
-       load_pile("canonical-pile2.jsonl", "pile2")
+rows = load_pile(data_path("canonical-pile1.jsonl"), "pile1") + \
+       load_pile(data_path("canonical-pile2.jsonl"), "pile2")
 print(f"Loaded {len(rows)} canonical sentences (pile1 + pile2), "
       f"embedding in batches of {BATCH_SIZE}")
 

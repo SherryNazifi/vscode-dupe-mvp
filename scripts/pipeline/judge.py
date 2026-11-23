@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import os, json, time
 from openai import OpenAI
@@ -13,8 +15,8 @@ load_dotenv()
 client = OpenAI()
 
 MODEL = "gpt-5.4-mini"          # change here if the model id differs
-CAND_FILE = "candidates_armA.jsonl"
-OUT_FILE = "judged_armA.jsonl"
+CAND_FILE = data_path("candidates_armA.jsonl")
+OUT_FILE = data_path("judged_armA.jsonl")
 PROGRESS_EVERY = 25
 
 SYSTEM = (
@@ -95,8 +97,8 @@ def judge_pair(doc1, doc2):
     raise RuntimeError("exceeded retry budget for a pair")
 
 
-docs1 = load_docs("norm-pile1.jsonl")
-docs2 = load_docs("norm-pile2.jsonl")
+docs1 = load_docs(data_path("norm-pile1.jsonl"))
+docs2 = load_docs(data_path("norm-pile2.jsonl"))
 pairs = load_pairs(CAND_FILE)
 done = already_done(OUT_FILE)
 total = len(pairs)

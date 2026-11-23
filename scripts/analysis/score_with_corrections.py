@@ -1,6 +1,6 @@
 """Score the judge with the label-correction overlay applied.
 
-Reads data/label_corrections.jsonl (see build_label_corrections.py for the
+Reads data/ground_truth/label_corrections.jsonl (see build_label_corrections.py for the
 schema) and reports every metric three ways, side by side:
 
   raw          the evaluation labels exactly as recorded
@@ -28,15 +28,18 @@ Correction effects and how each is scored
 Usage:
   score_with_corrections.py
   score_with_corrections.py --gt-defective drop
-  score_with_corrections.py --corrections data/label_corrections.jsonl
+  score_with_corrections.py --corrections data/ground_truth/label_corrections.jsonl
 """
 import argparse
 import json
 import math
 import os
+import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 
 
 def load_jsonl(path):
@@ -63,9 +66,9 @@ def fmt(k, n):
 
 def score_cat3(k, corr, gt_defective_mode):
     """Judge accuracy among rows where the true canonical was actually retrieved."""
-    cands = {r["number"]: r for r in load_jsonl(os.path.join(DATA, "evaluation-candidates.jsonl"))
+    cands = {r["number"]: r for r in load_jsonl(data_path("evaluation-candidates.jsonl"))
              if r["category"] == 3}
-    judge = {r["issue"]: r for r in load_jsonl(os.path.join(DATA, f"evaluation-top{k}.jsonl"))
+    judge = {r["issue"]: r for r in load_jsonl(data_path(f"evaluation-top{k}.jsonl"))
              if r["category"] == 3}
 
     raw = [0, 0]
@@ -119,7 +122,7 @@ def score_cat3(k, corr, gt_defective_mode):
 
 def score_cat1(corr):
     """Precision among the Category-1 controls the judge flagged (reviewed subset)."""
-    judge = [r for r in load_jsonl(os.path.join(DATA, "evaluation-top5.jsonl"))
+    judge = [r for r in load_jsonl(data_path("evaluation-top5.jsonl"))
              if r["category"] == 1]
     flagged = [r for r in judge if r.get("picked_canonical") is not None]
     reviewed = [r for r in flagged if ("cat1_top5", r["issue"]) in corr]
@@ -141,7 +144,7 @@ def score_cat1(corr):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--corrections", default=os.path.join(DATA, "label_corrections.jsonl"))
+    ap.add_argument("--corrections", default=data_path("label_corrections.jsonl"))
     ap.add_argument("--gt-defective", choices=["credit", "drop"], default="credit",
                     help="credit (docs/results.md convention) or drop the row entirely")
     args = ap.parse_args()

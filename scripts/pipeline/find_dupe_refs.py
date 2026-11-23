@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json, re, os, time
 import requests
@@ -48,7 +50,7 @@ def wait_if_needed(resp):
         time.sleep(wait)
 
 
-with open("pile1.jsonl") as f:
+with open(data_path("pile1.jsonl")) as f:
     issues = [json.loads(l) for l in f]
 
 matched = []
@@ -91,10 +93,10 @@ for idx, issue in enumerate(issues, 1):
 print(f"\nMatched : {len(matched)}")
 print(f"Skipped : {len(skipped)}  (no duplicate reference found in body or comments)")
 
-with open("matched_dupes.json", "w") as f:
+with open(data_path("matched_dupes.json"), "w") as f:
     json.dump(matched, f, indent=2)
 
-with open("skipped_issues.json", "w") as f:
+with open(data_path("skipped_issues.json"), "w") as f:
     json.dump(skipped, f, indent=2)
 
 print("Results -> matched_dupes.json  /  skipped_issues.json")

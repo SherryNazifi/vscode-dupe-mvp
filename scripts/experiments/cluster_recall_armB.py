@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 import numpy as np
@@ -12,7 +14,7 @@ SEED = 42
 KS = [20, 50, 100, 200, 400]
 
 # --- load arm A embeddings ---
-d = np.load("embeddings_armB.npz", allow_pickle=True)
+d = np.load(data_path("embeddings_armB.npz"), allow_pickle=True)
 emb   = d["embeddings"].astype(np.float32)
 nums  = d["numbers"]
 piles = d["piles"]
@@ -28,7 +30,7 @@ pile1_nums = {int(n) for n, p in zip(nums, piles) if p == "pile1"}
 pile2_nums = {int(n) for n, p in zip(nums, piles) if p == "pile2"}
 
 # --- checkable ground-truth pairs: dup in pile1, canonical in pile2 ---
-gt = [json.loads(l) for l in open("ground_truth.jsonl") if l.strip()]
+gt = [json.loads(l) for l in open(data_path("ground_truth.jsonl")) if l.strip()]
 checkable = []          # (p1_dup, p2_canonical)
 for r in gt:
     a, b = r["issue"], r["canonical"]

@@ -1,13 +1,15 @@
 # Recall@5 for: Arm A (embedding), BM25, RRF fusion, Oracle (emb@5 ∪ bm25@5).
 # All evaluated against the same 397 checkable ground-truth pairs.
-import os, json
+import os, sys, json
 import numpy as np
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 K = 5
 
 # --- embeddings (Arm A) ---
-d = np.load(os.path.join(DATA, "embeddings_armA.npz"), allow_pickle=True)
+d = np.load(data_path("embeddings_armA.npz"), allow_pickle=True)
 emb   = d["embeddings"].astype(np.float32)
 nums  = d["numbers"]
 piles = d["piles"]
@@ -20,7 +22,7 @@ p2_idx  = np.array([idx_of[n] for n in p2_nums])
 p2_mat  = emb[p2_idx]
 
 # --- checkable ground truth ---
-gt = [json.loads(l) for l in open(os.path.join(DATA, "ground_truth.jsonl")) if l.strip()]
+gt = [json.loads(l) for l in open(data_path("ground_truth.jsonl")) if l.strip()]
 checkable = []
 for r in gt:
     a, b = r["issue"], r["canonical"]
@@ -39,7 +41,7 @@ for p1 in {p for p, _ in checkable}:
 
 def load_topk(fname, key):
     out = {}
-    for l in open(os.path.join(DATA, fname)):
+    for l in open(data_path(fname)):
         if not l.strip():
             continue
         r = json.loads(l)

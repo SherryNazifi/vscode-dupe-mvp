@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json, os
 from collections import Counter
@@ -12,7 +14,7 @@ from dotenv import load_dotenv
 load_dotenv()
 TOKEN = os.environ["GITHUB_TOKEN"]
 NUM = 304865
-OUTFILE = "timeline_304865.json"
+OUTFILE = data_path("timeline_304865.json")
 
 # Same header that already worked for the REST timeline endpoint
 HEADERS = {

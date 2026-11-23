@@ -5,9 +5,9 @@ lacks enough actual bug content for a meaningful duplicate comparison, using
 fixed textual rules only (no LLM, no randomness).
 
 Inputs  (never modified):
-  data/evaluation-top5-cat1-pairs.jsonl   judged Cat-1 pairs
-  data/_eval_cat1_raw.jsonl               raw title/body for query issues
-  data/pile2.jsonl                        raw title/body for candidate issues
+  data/judge_runs/evaluation-top5-cat1-pairs.jsonl   judged Cat-1 pairs
+  data/raw/_eval_cat1_raw.jsonl               raw title/body for query issues
+  data/raw/pile2.jsonl                        raw title/body for candidate issues
 
 Outputs (new files):
   data/analysis/cat1-high-score-quality.jsonl
@@ -24,6 +24,8 @@ from normalize_core import clean_body  # noqa: E402  (scaffolding stripper, read
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 OUT_DIR = os.path.join(DATA, "analysis")
 
 SCORE_THRESHOLD = 0.8
@@ -290,10 +292,10 @@ def render_report(s, nondeg):
 
 
 def main():
-    pairs = [json.loads(l) for l in open(os.path.join(DATA, "evaluation-top5-cat1-pairs.jsonl")) if l.strip()]
+    pairs = [json.loads(l) for l in open(data_path("evaluation-top5-cat1-pairs.jsonl")) if l.strip()]
     issues = {}
-    issues.update(load(os.path.join(DATA, "pile2.jsonl")))
-    issues.update(load(os.path.join(DATA, "_eval_cat1_raw.jsonl")))
+    issues.update(load(data_path("pile2.jsonl")))
+    issues.update(load(data_path("_eval_cat1_raw.jsonl")))
 
     cache = {}
 

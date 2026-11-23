@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 
@@ -21,10 +23,10 @@ import json
 #   2. A few audited pairs are stored in the reverse direction from ground truth
 #      (issue and canonical swapped), so matching is on the UNORDERED pair.
 
-GT_FILE = "ground_truth.jsonl"
-AUDIT_FILE = "all_retrieval_misses_armA.jsonl"
-OUT_FILE = "ground_truth_clean.jsonl"
-DROPPED_FILE = "ground_truth_dropped.jsonl"
+GT_FILE = data_path("ground_truth.jsonl")
+AUDIT_FILE = data_path("all_retrieval_misses_armA.jsonl")
+OUT_FILE = data_path("ground_truth_clean.jsonl")
+DROPPED_FILE = data_path("ground_truth_dropped.jsonl")
 
 
 def load_audit(path):

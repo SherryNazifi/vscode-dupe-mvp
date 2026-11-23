@@ -3,12 +3,14 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 import numpy as np
 
 TOP_K = 5
-d = np.load("embeddings_armA.npz", allow_pickle=True)
+d = np.load(data_path("embeddings_armA.npz"), allow_pickle=True)
 emb    = d["embeddings"].astype(np.float32)
 nums   = d["numbers"]
 piles  = d["piles"]
@@ -37,7 +39,7 @@ order = np.argsort(-part_scores, axis=1)
 top_idx = idx_part[rows, order]        # (358, k) column indices into pile2
 
 pairs = 0
-with open("candidates_armA.jsonl", "w") as out:
+with open(data_path("candidates_armA.jsonl"), "w") as out:
     for i in range(sims.shape[0]):
         for j in top_idx[i]:
             record = {

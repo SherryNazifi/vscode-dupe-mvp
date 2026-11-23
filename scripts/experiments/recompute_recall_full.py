@@ -1,11 +1,13 @@
 # Full recall sweep + miss-rank analysis, against all checkable ground-truth pairs.
-import os, json
+import os, sys, json
 from collections import Counter
 import numpy as np
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 
-d = np.load(os.path.join(DATA, "embeddings_armA.npz"), allow_pickle=True)
+d = np.load(data_path("embeddings_armA.npz"), allow_pickle=True)
 emb   = d["embeddings"].astype(np.float32)
 nums  = d["numbers"]
 piles = d["piles"]
@@ -17,7 +19,7 @@ p2_nums = [int(n) for n, p in zip(nums, piles) if p == "pile2"]
 p2_pos  = {num: i for i, num in enumerate(p2_nums)}
 p2_mat  = emb[np.array([idx_of[n] for n in p2_nums])]
 
-gt = [json.loads(l) for l in open(os.path.join(DATA, "ground_truth.jsonl")) if l.strip()]
+gt = [json.loads(l) for l in open(data_path("ground_truth.jsonl")) if l.strip()]
 checkable = []
 for r in gt:
     a, b = r["issue"], r["canonical"]
@@ -44,7 +46,7 @@ def emb_recall(k):
 
 # --- bm25: top-20 candidates per pile1 (ranked order in file) ---
 bm25 = {}
-for l in open(os.path.join(DATA, "bm25-candidates.jsonl")):
+for l in open(data_path("bm25-candidates.jsonl")):
     if not l.strip():
         continue
     r = json.loads(l)

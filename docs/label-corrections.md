@@ -1,6 +1,6 @@
 # Label corrections
 
-`data/label_corrections.jsonl` records cases where the **evaluation label** was wrong,
+`data/ground_truth/label_corrections.jsonl` records cases where the **evaluation label** was wrong,
 not where the judge was wrong. It is an overlay: `ground_truth*.jsonl`, the review files
 and the judge outputs are never edited, so the raw metric stays computable forever and
 the corrected metric is reproducible from data instead of tallied by hand.

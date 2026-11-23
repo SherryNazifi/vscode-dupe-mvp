@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json, random
 
@@ -13,8 +15,8 @@ random.seed(42)   # reproducible sample
 TARGET_HIGH = 25
 TARGET_MED  = 10
 TARGET_LOW  = 5
-JUDGED = "judged_armA.jsonl"
-OUT    = "review_armA.jsonl"
+JUDGED = data_path("judged_armA.jsonl")
+OUT    = data_path("review_armA.jsonl")
 
 
 def load_docs(path):
@@ -27,8 +29,8 @@ def load_docs(path):
     return d
 
 
-docs1 = load_docs("norm-pile1.jsonl")
-docs2 = load_docs("norm-pile2.jsonl")
+docs1 = load_docs(data_path("norm-pile1.jsonl"))
+docs2 = load_docs(data_path("norm-pile2.jsonl"))
 
 yes = []
 for line in open(JUDGED):

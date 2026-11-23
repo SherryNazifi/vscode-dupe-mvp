@@ -38,6 +38,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 
 import argparse
@@ -48,20 +50,20 @@ CATEGORY = 3
 
 
 def load_jsonl(path):
-    with open(path) as f:
+    with open(data_path(path)) as f:
         return [json.loads(l) for l in f if l.strip()]
 
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--reverse-map", default="reverse_map_clean.jsonl")
-    p.add_argument("--buckets", default="buckets_clean.jsonl")
-    p.add_argument("--candidates", default="evaluation-candidates.jsonl",
+    p.add_argument("--reverse-map", default=data_path("reverse_map_clean.jsonl"))
+    p.add_argument("--buckets", default=data_path("buckets_clean.jsonl"))
+    p.add_argument("--candidates", default=data_path("evaluation-candidates.jsonl"),
                    help="retrieval candidates; top-k is sliced from each row")
-    p.add_argument("--judge-k5", default="evaluation-top5.jsonl")
-    p.add_argument("--judge-k20", default="evaluation-top20.jsonl")
-    p.add_argument("--corpus", default="norm-pile2.jsonl",
+    p.add_argument("--judge-k5", default=data_path("evaluation-top5.jsonl"))
+    p.add_argument("--judge-k20", default=data_path("evaluation-top20.jsonl"))
+    p.add_argument("--corpus", default=data_path("norm-pile2.jsonl"),
                    help="issues that retrieval can actually return")
     p.add_argument("--label", default="current run",
                    help="name for this run, printed in the header")

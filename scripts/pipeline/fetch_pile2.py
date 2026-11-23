@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import os, json, time
 import requests
@@ -16,7 +18,7 @@ HEADERS = {
     "X-GitHub-Api-Version": "2022-11-28",
 }
 BASE = "https://api.github.com/repos/microsoft/vscode/issues"
-OUTPUT = "pile2.jsonl"
+OUTPUT = data_path("pile2.jsonl")
 RECENT_CAP = 3000  # a few thousand general recent issues
 
 
@@ -45,7 +47,7 @@ def to_record(issue):
 
 # --- Numbers we already have in pile1 (don't refetch) ---
 pile1_numbers = set()
-with open("pile1.jsonl") as f:
+with open(data_path("pile1.jsonl")) as f:
     for line in f:
         line = line.strip()
         if line:
@@ -54,7 +56,7 @@ print(f"pile1 has {len(pile1_numbers)} issues (will be skipped)")
 
 # --- Canonical issue numbers from ground truth ---
 canonical_numbers = set()
-with open("ground_truth.jsonl") as f:
+with open(data_path("ground_truth.jsonl")) as f:
     for line in f:
         line = line.strip()
         if line:

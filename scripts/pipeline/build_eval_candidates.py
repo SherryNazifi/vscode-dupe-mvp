@@ -13,6 +13,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 
 import os, json, time, random
@@ -36,13 +38,13 @@ TOP_N           = 20
 EMBED_MODEL     = "text-embedding-3-small"
 MAX_TOKENS      = 8000
 
-CAT1_RAW  = "_eval_cat1_raw.jsonl"     # cached fetched issues (raw)
-CAT1_NORM = "norm-eval-cat1.jsonl"     # normalized cat-1 docs (like norm-pile*.jsonl)
-CAT1_EMB  = "_eval_cat1_emb.npz"       # cached embeddings for cat-1 issues
-OUTFILE   = "evaluation-candidates.jsonl"
+CAT1_RAW  = data_path("_eval_cat1_raw.jsonl")     # cached fetched issues (raw)
+CAT1_NORM = data_path("norm-eval-cat1.jsonl")     # normalized cat-1 docs (like norm-pile*.jsonl)
+CAT1_EMB  = data_path("_eval_cat1_emb.npz")       # cached embeddings for cat-1 issues
+OUTFILE   = data_path("evaluation-candidates.jsonl")
 
 # --- load pile embeddings ----------------------------------------------------
-d = np.load("embeddings_armA.npz", allow_pickle=True)
+d = np.load(data_path("embeddings_armA.npz"), allow_pickle=True)
 emb   = d["embeddings"].astype(np.float32)
 nums  = d["numbers"]
 piles = d["piles"]
@@ -70,7 +72,7 @@ def top_candidates(vec, n=TOP_N, exclude=None):
     return out
 
 # --- ground truth: pile1 query -> true canonical (pile2) ---------------------
-gt = [json.loads(l) for l in open("ground_truth.jsonl") if l.strip()]
+gt = [json.loads(l) for l in open(data_path("ground_truth.jsonl")) if l.strip()]
 canon_of = {}   # pile1_query -> set of true canonicals
 for r in gt:
     a, b = r["issue"], r["canonical"]
@@ -84,9 +86,9 @@ print(f"pile1 queries with known canonical: {len(queries_with_canon)}")
 
 # pile2 text lookup for titles/documents
 norm_p2 = {json.loads(l)["number"]: json.loads(l)
-           for l in open("norm-pile2.jsonl") if l.strip()}
+           for l in open(data_path("norm-pile2.jsonl")) if l.strip()}
 norm_p1 = {json.loads(l)["number"]: json.loads(l)
-           for l in open("norm-pile1.jsonl") if l.strip()}
+           for l in open(data_path("norm-pile1.jsonl")) if l.strip()}
 
 # =============================================================================
 # CATEGORY 1 — fetch 200 non-duplicate issues, embed, top-20

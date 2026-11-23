@@ -23,7 +23,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from analyze_cat1_degenerate import DATA, OUT_DIR, assess, load  # noqa: E402
+from analyze_cat1_degenerate import DATA, data_path, OUT_DIR, assess, load  # noqa: E402
 
 GATE_T = 0.90
 MIN_FLAGS = 5
@@ -47,13 +47,13 @@ def fmt(k, n):
 
 
 def jl(name):
-    return [json.loads(l) for l in open(os.path.join(DATA, name)) if l.strip()]
+    return [json.loads(l) for l in open(data_path(name)) if l.strip()]
 
 
 def build():
     issues = {}
     for s in ["pile1.jsonl", "pile2.jsonl", "_eval_cat1_raw.jsonl"]:
-        issues.update(load(os.path.join(DATA, s)))
+        issues.update(load(data_path(s)))
     cache = {}
     def deg(n):
         if n not in cache:

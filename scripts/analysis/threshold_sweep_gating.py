@@ -19,7 +19,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from analyze_cat1_degenerate import DATA, OUT_DIR, assess, load, pct  # noqa: E402
+from analyze_cat1_degenerate import DATA, data_path, OUT_DIR, assess, load, pct  # noqa: E402
 
 THRESHOLDS = [0.50, 0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
 VARIANTS = ["none", "both_sides", "query_only"]
@@ -92,7 +92,7 @@ def cat3_row(rows, t, truth_q_all=None):
 def main():
     issues = {}
     for src in ISSUE_SOURCES:
-        issues.update(load(os.path.join(DATA, src)))
+        issues.update(load(data_path(src)))
     cache = {}
 
     def deg(num):
@@ -103,7 +103,7 @@ def main():
     data = {}
     for cat, name in (("cat1", "evaluation-top5-cat1-pairs.jsonl"),
                       ("cat3", "evaluation-top5-cat3-pairs.jsonl")):
-        rows = [json.loads(l) for l in open(os.path.join(DATA, name)) if l.strip()]
+        rows = [json.loads(l) for l in open(data_path(name)) if l.strip()]
         for r in rows:
             r["_q_deg"] = deg(r["query"])
             r["_c_deg"] = deg(r["candidate"])

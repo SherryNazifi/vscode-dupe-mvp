@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import os, json
 import numpy as np
@@ -15,7 +17,7 @@ load_dotenv()
 MODEL = "text-embedding-3-small"
 BATCH_SIZE = 500                 # inputs per request -> few requests total
 MAX_TOKENS = 8000                # safely under the model's 8192-token hard limit
-OUTFILE = "embeddings_armA.npz"
+OUTFILE = data_path("embeddings_armA.npz")
 
 # Reads OPENAI_API_KEY from the environment automatically
 client = OpenAI()
@@ -45,7 +47,7 @@ def load_pile(path, pile_tag):
 
 
 # ---- Gather both piles into one combined list ----
-rows = load_pile("norm-pile1.jsonl", "pile1") + load_pile("norm-pile2.jsonl", "pile2")
+rows = load_pile(data_path("norm-pile1.jsonl"), "pile1") + load_pile(data_path("norm-pile2.jsonl"), "pile2")
 print(f"Loaded {len(rows)} documents "
       f"(pile1 + pile2), embedding in batches of {BATCH_SIZE}")
 

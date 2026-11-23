@@ -283,6 +283,33 @@ The next improvements should target input judgeability and defect-level reasonin
 * Review the remaining category 1 duplicate predictions to obtain a stronger precision estimate.
 * Re-run the reviewed failure set after prompt changes to measure how many genuine judge errors are recovered.
 
+## Repository layout
+
+```text
+scripts/
+  paths.py        where every data file lives; scripts call data_path("<file name>")
+  pipeline/       production duplicate-detection pipeline (frozen)
+  analysis/       duplicate-detection analyses, A/B arms, scoring
+  fix_transfer/   does the canonical's fix also fix the duplicate? (feasibility work)
+  experiments/    retrieval experiments (arm B, clustering, recall sweeps)
+  archive/        one-off debug scripts, kept for history
+data/
+  raw/            fetched from GitHub: pile1, pile2, Cat-1 controls, timeline links
+  processed/      normalized and tokenized text, duplicate buckets
+  ground_truth/   duplicate labels, non-defect filter, label corrections (overlay)
+  retrieval/      embeddings, BM25 and RRF results, candidate lists
+  judge_runs/     LLM judge outputs (top-5, top-20, per-pair, rubric arm)
+  reviews/        completed human review sheets (do not edit)
+  analysis/       derived analysis outputs (base rate, calibration, sweeps, audits)
+  fix_transfer/   canonical fixes, 25-pair sample, its review sheet
+  archive/        files no script uses any more
+docs/             methodology and results
+prompts/          judge prompts under test
+```
+
+To move a data file, `git mv` it and change its folder in `scripts/paths.py`. No
+other script needs editing.
+
 ## Detailed documentation
 
 * [`docs/retrieval-experiments.md`](https://github.com/SherryNazifi/vscode-dupe-mvp/blob/main/docs/retrieval-experiments.md)

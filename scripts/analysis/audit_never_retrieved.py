@@ -28,9 +28,12 @@ every one of these is a ranking failure, not an absent target.
 """
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 URL = "https://github.com/microsoft/vscode/issues/{}"
 
 # query -> (auto_label, reason)
@@ -67,10 +70,10 @@ def docs(path):
 
 def main():
     cands = {r["number"]: r for r in
-             (json.loads(l) for l in open(os.path.join(DATA, "evaluation-candidates.jsonl")))
+             (json.loads(l) for l in open(data_path("evaluation-candidates.jsonl")))
              if r["category"] == 3}
-    d1 = docs(os.path.join(DATA, "norm-pile1.jsonl"))
-    d2 = docs(os.path.join(DATA, "norm-pile2.jsonl"))
+    d1 = docs(data_path("norm-pile1.jsonl"))
+    d2 = docs(data_path("norm-pile2.jsonl"))
 
     def canon_rank(rec):
         truths = set(rec["true_canonical"] or [])
@@ -80,11 +83,11 @@ def main():
     assert set(missing) == set(LABELS), set(missing) ^ set(LABELS)
 
     judge = {r["issue"]: r for r in
-             (json.loads(l) for l in open(os.path.join(DATA, "evaluation-top5.jsonl")))
+             (json.loads(l) for l in open(data_path("evaluation-top5.jsonl")))
              if r["category"] == 3}
 
-    blind_path = os.path.join(DATA, "analysis", "never-retrieved-audit-blind.jsonl")
-    triage_path = os.path.join(DATA, "analysis", "never-retrieved-triage-model.jsonl")
+    blind_path = data_path("never-retrieved-audit-blind.jsonl")
+    triage_path = data_path("never-retrieved-triage-model.jsonl")
 
     with open(blind_path, "w") as fh, open(triage_path, "w") as tf:
         for q in missing:

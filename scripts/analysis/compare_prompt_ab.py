@@ -1,7 +1,7 @@
 """Compare the baseline judge prompt against the taxonomy-rubric prompt.
 
-before : data/evaluation-top5.jsonl          (production prompt)
-after  : data/evaluation-top5-rubric.jsonl   (prompts/rubric-judge-top5.txt)
+before : data/judge_runs/evaluation-top5.jsonl          (production prompt)
+after  : data/judge_runs/evaluation-top5-rubric.jsonl   (prompts/rubric-judge-top5.txt)
 
 Same candidates, same model, same top-5, same output schema — the prompt is the
 only difference, so the comparison is paired: every issue is judged by both
@@ -10,7 +10,7 @@ percentages with overlapping intervals cannot separate anything at n=67, so the
 headline test is exact McNemar on the discordant rows.
 
 Category 3  accuracy among rows whose true canonical was retrieved in the top-5,
-            scored raw and corrected through data/label_corrections.jsonl
+            scored raw and corrected through data/ground_truth/label_corrections.jsonl
 Category 1  flags on non-duplicate controls, raw and corrected — a flag on a
             control the human census confirmed IS a duplicate is not an error
 Category 4  near-empty issues: abstention behaviour, the clearest test of the
@@ -19,17 +19,20 @@ Category 4  near-empty issues: abstention behaviour, the clearest test of the
 Read-only.
 
 Usage:
-  compare_prompt_ab.py [--after data/evaluation-top5-rubric.jsonl] [--gt-defective credit|drop]
+  compare_prompt_ab.py [--after data/judge_runs/evaluation-top5-rubric.jsonl] [--gt-defective credit|drop]
 """
 import argparse
 import json
 import math
 import os
+import sys
 from collections import Counter
 from math import comb
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 
 
 def load_jsonl(path):
@@ -68,14 +71,14 @@ def verdict_of(r):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--before", default=os.path.join(DATA, "evaluation-top5.jsonl"))
-    ap.add_argument("--after", default=os.path.join(DATA, "evaluation-top5-rubric.jsonl"))
+    ap.add_argument("--before", default=data_path("evaluation-top5.jsonl"))
+    ap.add_argument("--after", default=data_path("evaluation-top5-rubric.jsonl"))
     ap.add_argument("--gt-defective", choices=["credit", "drop"], default="credit")
     args = ap.parse_args()
 
     corr = {(r["eval_set"], r["issue"]): r
-            for r in load_jsonl(os.path.join(DATA, "label_corrections.jsonl"))}
-    cands = {r["number"]: r for r in load_jsonl(os.path.join(DATA, "evaluation-candidates.jsonl"))}
+            for r in load_jsonl(data_path("label_corrections.jsonl"))}
+    cands = {r["number"]: r for r in load_jsonl(data_path("evaluation-candidates.jsonl"))}
 
     A = {(r["category"], r["issue"]): r for r in load_jsonl(args.before)}
     B = {(r["category"], r["issue"]): r for r in load_jsonl(args.after)}

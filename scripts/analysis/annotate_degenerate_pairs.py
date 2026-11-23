@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from analyze_cat1_degenerate import DATA, OUT_DIR, assess, load, pct  # noqa: E402
+from analyze_cat1_degenerate import DATA, data_path, rel, OUT_DIR, assess, load, pct  # noqa: E402
 
 FILES = [
     ("cat1", "evaluation-top5-cat1-pairs.jsonl"),
@@ -25,7 +25,7 @@ ISSUE_SOURCES = ["pile1.jsonl", "pile2.jsonl", "_eval_cat1_raw.jsonl"]
 def main():
     issues = {}
     for src in ISSUE_SOURCES:
-        issues.update(load(os.path.join(DATA, src)))
+        issues.update(load(data_path(src)))
 
     cache = {}
 
@@ -38,8 +38,8 @@ def main():
     results = {}
 
     for cat, name in FILES:
-        rows = [json.loads(l) for l in open(os.path.join(DATA, name)) if l.strip()]
-        src_path = os.path.join(DATA, name)
+        rows = [json.loads(l) for l in open(data_path(name)) if l.strip()]
+        src_path = data_path(name)
         tmp_path = src_path + ".tmp"
         deg = 0
         rule_counts = {}
@@ -87,7 +87,7 @@ def main():
         json.dump(results, fh, indent=2)
 
     for cat, r in results.items():
-        print(f"=== {cat.upper()}  (data/{r['file']})")
+        print(f"=== {cat.upper()}  ({rel(data_path(r['file']))})")
         print(f"  total pairs        : {r['total_pairs']}")
         print(f"  degenerate         : {r['degenerate']} ({r['degenerate_pct']}%)")
         print(f"  non-degenerate     : {r['non_degenerate']} ({r['non_degenerate_pct']}%)")
@@ -96,7 +96,7 @@ def main():
               f"both {r['degenerate_side']['both']}")
         print(f"  distinct issues    : {r['distinct_degenerate_issues']}/{r['distinct_issues']} degenerate")
         print(f"  rule fires (sides) : " + ", ".join(f"{k}={v}" for k, v in r["rule_fire_counts_sides"].items()))
-        print(f"  annotated in place : data/{r['file']}")
+        print(f"  annotated in place : {rel(data_path(r['file']))}")
     tot = sum(r["total_pairs"] for r in results.values())
     dg = sum(r["degenerate"] for r in results.values())
     print(f"=== COMBINED: {dg}/{tot} degenerate ({pct(dg, tot)}%)")

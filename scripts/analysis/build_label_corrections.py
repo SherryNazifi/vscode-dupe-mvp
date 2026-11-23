@@ -1,4 +1,4 @@
-"""Seed data/label_corrections.jsonl from the completed human reviews.
+"""Seed data/ground_truth/label_corrections.jsonl from the completed human reviews.
 
 A label correction records that an EVALUATION LABEL was wrong, not that the
 judge was wrong. It is an overlay: ground_truth*.jsonl and the review files are
@@ -48,7 +48,7 @@ Existing rows are preserved: a row already in the file (keyed by eval_set+issue)
 is kept as-is unless --overwrite is passed, so hand edits survive re-runs.
 
 Usage:
-  build_label_corrections.py [--overwrite] [--out data/label_corrections.jsonl]
+  build_label_corrections.py [--overwrite] [--out data/ground_truth/label_corrections.jsonl]
 """
 import argparse
 import json
@@ -58,6 +58,8 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 
 CAT3_REVIEW = "review-cat3-evaluation-top20.jsonl"
 CAT1_REVIEW = "review-cat1-evaluation-top5.jsonl"
@@ -81,7 +83,7 @@ CAT1_MAP = {
 
 def git_date(path):
     try:
-        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
+        out = subprocess.run(["git", "log", "-1", "--follow", "--diff-filter=AM", "--format=%cs", "--", path],
                              cwd=ROOT, capture_output=True, text=True, check=True)
         return out.stdout.strip() or None
     except Exception:
@@ -108,7 +110,7 @@ def norm(v):
 
 def build_cat3(reviewer, date):
     rows = []
-    for r in load_jsonl(os.path.join(DATA, CAT3_REVIEW)):
+    for r in load_jsonl(data_path(CAT3_REVIEW)):
         label = norm(r["human_verdict"])
         if label not in CAT3_MAP:
             print(f"  WARN unmapped cat3 verdict {r['human_verdict']!r} on #{r['issue']}",
@@ -142,7 +144,7 @@ def build_cat3(reviewer, date):
 
 def build_cat1(reviewer, date):
     rows = []
-    for r in load_jsonl(os.path.join(DATA, CAT1_REVIEW)):
+    for r in load_jsonl(data_path(CAT1_REVIEW)):
         label = norm(r["human_verdict"])
         if label not in CAT1_MAP:
             print(f"  WARN unmapped cat1 verdict {r['human_verdict']!r} on #{r['issue']}",
@@ -175,14 +177,14 @@ def build_cat1(reviewer, date):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=os.path.join(DATA, "label_corrections.jsonl"))
+    ap.add_argument("--out", default=data_path("label_corrections.jsonl"))
     ap.add_argument("--overwrite", action="store_true",
                     help="replace rows that already exist instead of keeping them")
     args = ap.parse_args()
 
     reviewer = git_user()
-    seeded = (build_cat3(reviewer, git_date(f"data/{CAT3_REVIEW}")) +
-              build_cat1(reviewer, git_date(f"data/{CAT1_REVIEW}")))
+    seeded = (build_cat3(reviewer, git_date(rel(data_path(CAT3_REVIEW)))) +
+              build_cat1(reviewer, git_date(rel(data_path(CAT1_REVIEW)))))
 
     existing = {}
     if os.path.exists(args.out):

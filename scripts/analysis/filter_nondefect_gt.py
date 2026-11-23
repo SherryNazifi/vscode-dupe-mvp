@@ -6,11 +6,11 @@ an API proposal, a planning or tracking artifact. Several audited `gt_wrong`
 cases are exactly this (#248775 api-proposal, #323049 feature-request,
 #314952 feature-request, #278398 feature-request).
 
-REVERSIBLE BY DESIGN. Nothing in data/ground_truth*.jsonl is modified. This
+REVERSIBLE BY DESIGN. Nothing in data/ground_truth/ground_truth*.jsonl is modified. This
 writes an exclusion OVERLAY plus a filtered view built from it:
 
-  data/gt_nondefect_filter.jsonl        one row per flagged edge, `excluded` flag
-  data/gt_nondefect_filtered.jsonl      ground_truth_clean minus excluded rows
+  data/ground_truth/gt_nondefect_filter.jsonl        one row per flagged edge, `excluded` flag
+  data/ground_truth/gt_nondefect_filtered.jsonl      ground_truth_clean minus excluded rows
 
 To undo everything: delete both files (or just stop reading the filtered view).
 To undo one edge: set its `excluded` to false in the overlay and re-run with
@@ -30,10 +30,13 @@ Usage:
 import argparse
 import json
 import os
+import sys
 from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 
 SOURCE = "ground_truth_clean.jsonl"
 OVERLAY = "gt_nondefect_filter.jsonl"
@@ -67,12 +70,12 @@ def main():
 
     raw = {}
     for f in ("pile1.jsonl", "pile2.jsonl"):
-        for r in load_jsonl(os.path.join(DATA, f)):
+        for r in load_jsonl(data_path(f)):
             raw[r["number"]] = r
 
-    gt = load_jsonl(os.path.join(DATA, SOURCE))
-    overlay_path = os.path.join(DATA, OVERLAY)
-    view_path = os.path.join(DATA, VIEW)
+    gt = load_jsonl(data_path(SOURCE))
+    overlay_path = data_path(OVERLAY)
+    view_path = data_path(VIEW)
 
     existing = {}
     if os.path.exists(overlay_path):
@@ -114,7 +117,7 @@ def main():
     excluded = {(r["issue"], r["canonical"]) for r in rows if r["excluded"]}
     view = [g for g in gt if (g["issue"], g["canonical"]) not in excluded]
 
-    print(f"source      : data/{SOURCE} ({len(gt)} edges)")
+    print(f"source      : {rel(data_path(SOURCE))} ({len(gt)} edges)")
     print(f"flagged     : {len(rows)} edges, {len(excluded)} marked excluded")
     print(f"filtered    : {len(view)} edges remain ({100 * len(view) / len(gt):.1f}%)")
     print("reasons     :")
@@ -136,9 +139,9 @@ def main():
         for g in view:
             fh.write(json.dumps(g, ensure_ascii=False) + "\n")
 
-    print(f"\nwrote data/{OVERLAY}  (edit `excluded` to undo per edge, then --rebuild)")
-    print(f"wrote data/{VIEW}")
-    print(f"data/{SOURCE} untouched; delete both new files to undo completely")
+    print(f"\nwrote {rel(data_path(OVERLAY))}  (edit `excluded` to undo per edge, then --rebuild)")
+    print(f"wrote {rel(data_path(VIEW))}")
+    print(f"{rel(data_path(SOURCE))} untouched; delete both new files to undo completely")
 
 
 if __name__ == "__main__":

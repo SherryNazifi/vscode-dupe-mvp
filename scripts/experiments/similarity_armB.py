@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json
 import numpy as np
@@ -11,8 +13,8 @@ import numpy as np
 # canonical-sentence embeddings instead of the raw-text embeddings.
 
 TOP_K = 5
-IN_FILE = "embeddings_armB.npz"
-OUT_FILE = "candidates_armB.jsonl"
+IN_FILE = data_path("embeddings_armB.npz")
+OUT_FILE = data_path("candidates_armB.jsonl")
 
 d = np.load(IN_FILE, allow_pickle=True)
 emb   = d["embeddings"].astype(np.float32)

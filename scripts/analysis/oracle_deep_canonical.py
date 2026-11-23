@@ -21,12 +21,15 @@ Output: data/analysis/oracle-deep-canonical.jsonl
 import ast
 import json
 import os
+import sys
 import re
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
-OUT = os.path.join(DATA, "analysis", "oracle-deep-canonical.jsonl")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
+OUT = data_path("oracle-deep-canonical.jsonl")
 PROD = os.path.join(ROOT, "scripts", "pipeline", "judge_eval_top5.py")
 
 MODEL = "gpt-5.4-mini"
@@ -76,10 +79,10 @@ def resolve_picked(raw, evidence, candidates):
 
 def main():
     PROMPT = production_prompt()
-    p1 = load_docs(os.path.join(DATA, "norm-pile1.jsonl"))
-    p2 = load_docs(os.path.join(DATA, "norm-pile2.jsonl"))
+    p1 = load_docs(data_path("norm-pile1.jsonl"))
+    p2 = load_docs(data_path("norm-pile2.jsonl"))
     cands = {r["number"]: r for r in
-             (json.loads(l) for l in open(os.path.join(DATA, "evaluation-candidates.jsonl")))
+             (json.loads(l) for l in open(data_path("evaluation-candidates.jsonl")))
              if r["category"] == 3}
 
     def canon_rank(rec):

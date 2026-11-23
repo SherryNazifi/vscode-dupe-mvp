@@ -3,6 +3,8 @@ import os as _os
 _root = _os.path.dirname(_os.path.abspath(__file__))
 while not _os.path.isdir(_os.path.join(_root, "data")) and _root != _os.path.dirname(_root):
     _root = _os.path.dirname(_root)
+import sys as _sys; _sys.path.insert(0, _os.path.join(_root, "scripts"))
+from paths import data_path  # noqa: E402
 _os.chdir(_os.path.join(_root, "data"))
 import json, re
 
@@ -55,7 +57,7 @@ def tokenize_file(infile: str, outfile: str):
     return written
 
 
-for src, dst in [("norm-pile1.jsonl", "tokenized-pile1.jsonl"),
-                 ("norm-pile2.jsonl", "tokenized-pile2.jsonl")]:
+for src, dst in [(data_path("norm-pile1.jsonl"), data_path("tokenized-pile1.jsonl")),
+                 (data_path("norm-pile2.jsonl"), data_path("tokenized-pile2.jsonl"))]:
     written = tokenize_file(src, dst)
     print(f"{dst}: {written} issues tokenized")

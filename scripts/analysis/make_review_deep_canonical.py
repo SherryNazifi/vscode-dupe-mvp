@@ -6,16 +6,19 @@ carries the query, the TRUE canonical and what the judge picked instead, with fu
 documents so the pair can be checked by hand.
 
 `prior_review_label` is the label this issue already carries in
-data/label_corrections.jsonl — included so the earlier adjudication can be
+data/ground_truth/label_corrections.jsonl — included so the earlier adjudication can be
 verified, not to pre-judge. `human_verdict` / `human_notes` are left blank.
 
 Output: data/analysis/deep-canonical-failures.jsonl
 """
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import data_path, rel  # noqa: E402,F401
 URL = "https://github.com/microsoft/vscode/issues/{}"
 
 
@@ -26,11 +29,11 @@ def load(path, key="number"):
 
 def main():
     oracle = [json.loads(l) for l in
-              open(os.path.join(DATA, "analysis", "oracle-deep-canonical.jsonl")) if l.strip()]
-    p1 = load(os.path.join(DATA, "norm-pile1.jsonl"))
-    p2 = load(os.path.join(DATA, "norm-pile2.jsonl"))
+              open(data_path("oracle-deep-canonical.jsonl")) if l.strip()]
+    p1 = load(data_path("norm-pile1.jsonl"))
+    p2 = load(data_path("norm-pile2.jsonl"))
     corr = {r["issue"]: r for r in
-            (json.loads(l) for l in open(os.path.join(DATA, "label_corrections.jsonl")))
+            (json.loads(l) for l in open(data_path("label_corrections.jsonl")))
             if r["eval_set"] == "cat3_top20"}
 
     def doc(n):
@@ -41,7 +44,7 @@ def main():
         r = p2.get(n) or p1.get(n) or {}
         return r.get("title") or ""
 
-    out_path = os.path.join(DATA, "analysis", "deep-canonical-failures.jsonl")
+    out_path = data_path("deep-canonical-failures.jsonl")
     rows = [r for r in oracle if not r["picked_is_correct"]]
     with open(out_path, "w") as fh:
         for r in sorted(rows, key=lambda r: r["issue"]):
