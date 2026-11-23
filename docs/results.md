@@ -135,6 +135,82 @@ The most confident judgment in the Category 1 review (0.99) was made on an issue
 blank body and no candidate selected. No threshold in the observed range separates true
 canonical selections from plausible distractors.
 
+## Base rate and action precision
+
+Full output: `data/analysis/base-rate.md`, from `scripts/analysis/base_rate.py` (public
+GitHub API only, no OpenAI calls).
+
+Over the last 12 full months (Nov 2025 – Oct 2026), 2,366 of 43,840 issues carried a
+`duplicate` or `*duplicate` label: **5.4% (Wilson 95% 5.2–5.6%)**. Monthly rates fall
+from about 6.5% to 2.7%, with a spike of 10.1% in March 2026 that has not been
+investigated. This is a **lower bound**: only labeled duplicates count, and labels are
+often applied after the fact, so recent months are undercounted.
+
+Precision of a flag at that base rate, using Cat-3 recall 47/100 (raw, k=5, end-to-end)
+and the Cat-1 false-positive rate:
+
+| Cat-1 false-positive rate | Precision at b = 5.4% |
+|---|---:|
+| Raw 58/200 (29.0%) | 8.5% |
+| Corrected 20/200 (10.0%) | 21.1% |
+| Corrected 20/179 (11.2%) | 19.4% |
+
+The 20/179 variant was specified in the request; no source for the 179 denominator was
+found, and the documented corrected rate is 20/200. The ranges in the output file
+reflect only the base-rate interval. Uncertainty in recall and false-positive rate is
+not included and is much wider. Even with the corrected rate, roughly four in five
+flags would be wrong at this base rate.
+
+## Calibration baseline versus the deterministic gate
+
+Full output: `data/analysis/calibration-baseline.md`, from
+`scripts/analysis/calibration_baseline.py`. No API calls. Unit: 300 queries (100 Cat-3,
+200 Cat-1). The gate is fixed: query not degenerate and top `same_bug_score` ≥ 0.90. The
+other methods choose thresholds on training folds only (leave-one-out for the logistic
+regression, with an inner 10-fold for its threshold), targeting the gate's precision.
+
+**Raw labels** (67 reachable positives; gate precision 57.4%)
+
+| Method | Precision | Recall of reachable | McNemar vs gate (better / worse, p) |
+|---|---|---|---|
+| Gate | 35/61 (44.9–69.0) | 35/67 (52.2%) | n/a |
+| Score threshold | 35/59 (46.6–70.9) | 35/67 (52.2%) | 12 / 11, p = 1.00 |
+| Judge confidence | 34/58 (45.8–70.4) | 34/67 (50.7%) | 19 / 18, p = 1.00 |
+| Logistic regression | 38/70 (42.7–65.4) | 38/67 (56.7%) | 17 / 20, p = 0.74 |
+
+**Corrected labels** (Cat-1 corrected, 18 unjudgeable dropped; 88 reachable; gate
+precision 72.9%)
+
+| Method | Precision | Recall of reachable | McNemar vs gate (better / worse, p) |
+|---|---|---|---|
+| Gate | 43/59 (60.4–82.6) | 43/88 (48.9%) | n/a |
+| Score threshold | 48/66 (61.0–82.0) | 48/88 (54.5%) | 5 / 1, p = 0.22 |
+| Judge confidence | 50/69 (61.0–81.6) | 50/88 (56.8%) | 22 / 19, p = 0.76 |
+| Logistic regression | 55/77 (60.5–80.3) | 55/88 (62.5%) | 20 / 13, p = 0.30 |
+
+**No gain over the gate.** No method differs significantly from it. The corrected view
+leans toward the logistic regression on recall, but the intervals overlap heavily and
+the paired test is not significant, so the methods are not ranked. Judge confidence has
+the best AUC (0.91 raw, 0.95 corrected), but that does not give a better operating point
+than the gate. Score, embedding score and rank carry most of the model's weight; the
+margin and input-quality flags add little.
+
+Limitations:
+
+- **Cat-3 is raw in both views.** The Cat-3 corrections are `cat3_top20`, derived from
+  the k=20 run; applying them to a top-5 run would mix configurations. The corrected view
+  is Cat-1-corrected only, and its reachable count is higher (88) because corrected
+  Cat-1 duplicates are added.
+- **Corrections come from reviewing this judge's flags.** Unflagged controls are assumed
+  negative.
+- **The 0.90 gate threshold and the degeneracy rules were tuned on these same queries.**
+  The gate has an in-sample advantage the cross-validated methods do not, so a tie or
+  loss for the model is stronger evidence than a win.
+- Matching on precision is approximate; compare recall next to precision.
+- BM25 agreement was not used: `bm25-candidates.jsonl` covers 100 of 330 eval issues.
+- This script counts `verdict == duplicate` as a flag (59 Cat-1), whereas this page
+  counts `picked_canonical != null` (58). It is a definition difference.
+
 ## Known measurement defects
 
 Two defects were found and fixed while producing these numbers; both are corrected in
@@ -165,3 +241,8 @@ resolved against the candidate list, and Category 3 exact-correct rose from 49 t
    resolve most of it.
 4. **There is no input-quality gate.** Feature requests, test-plan artifacts, and empty
    templates reach the judge, which commits rather than abstaining.
+5. **Learned calibration does not beat the deterministic gate.** A cross-validated
+   logistic regression, a score threshold and a judge-confidence threshold are all
+   statistically indistinguishable from the fixed gate at matched precision.
+6. **At the real base rate, flags are mostly wrong.** With a labeled duplicate rate of
+   about 5.4% (a lower bound), flag precision is roughly 8–21%.
