@@ -1,0 +1,9 @@
+{"pair": "P05", "wt": "~/vscode-l2/vscode", "node": "24.15.0",
+ "pre": "958e881cd1053ffc5c66cca865cea067158b9963", "fix": "c5fe8765ba031b9f13af4de8d27f09d398006fcf",
+ "exclude": "(/test/|\\.test\\.ts$|\\.spec\\.tsx?$)",
+ "install": [["scripts/fix_transfer/l2/P05/l2_P05_issueA.test.ts", "src/vs/base/test/browser/l2_P05_issueA.test.ts"],
+             ["scripts/fix_transfer/l2/P05/l2_P05_issueB.test.ts", "src/vs/base/test/browser/l2_P05_issueB.test.ts"]],
+ "prep": "npm run transpile-client",
+ "a_test": "./scripts/test.sh --run src/vs/base/test/browser/l2_P05_issueA.test.ts",
+ "b_test": "./scripts/test.sh --run src/vs/base/test/browser/l2_P05_issueB.test.ts",
+ "a_test_source": "written: dialog link gets a non-colour cue (underline); fix's own test change covers B's tooltip, not A"}

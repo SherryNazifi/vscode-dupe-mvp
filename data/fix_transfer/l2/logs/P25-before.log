@@ -1,0 +1,45 @@
+commit b3b683119a2c9c470c506e89e10c4762def2c4a2
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/wt-P25/.build/crashes'
+[75051:1203/111533.108480:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:75060) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:75060) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:75060) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P25 issue B: PowerShell --flag=value split into sub-commands[0m
+  [32m  ✔[0m[90m control: B's quoted workaround parses as one sub-command[0m
+  [31m  1) BUG: B's exact command parses as one sub-command[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (49ms)[0m
+[31m  1 failing[0m
+
+[0m  1) L2 P25 issue B: PowerShell --flag=value split into sub-commands
+       BUG: B's exact command parses as one sub-command:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+       [
+      [31m-  "git -C c:/git/repro-repo show --stat --summary --format"[0m
+      [31m-  "398d21f64d663"[0m
+      [32m+  "git -C c:/git/repro-repo show --stat --summary --format=fuller 398d21f64d663"[0m
+       ]
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'git -C c:/git/repro-repo show --stat --summary --format',
+  +   '398d21f64d663'
+  -   'git -C c:/git/repro-repo show --stat --summary --format=fuller 398d21f64d663'
+    ]
+  
+      at Context.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/l2_P25_issueB.test.js:33:5)
+[0m
+
+

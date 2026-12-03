@@ -1,0 +1,46 @@
+diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessions.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessions.ts
+index 86ad20f9ca3..64d2c392eff 100644
+--- a/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessions.ts
++++ b/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessions.ts
+@@ -19,6 +19,8 @@ export enum AgentSessionProviders {
+ 	Codex = SessionType.Codex,
+ 	Growth = SessionType.Growth,
+ 	AgentHostCopilot = SessionType.AgentHostCopilot,
++	AgentHostClaude = SessionType.AgentHostClaude,
++	AgentHostCodex = SessionType.AgentHostCodex,
+ }
+ 
+ /**
+@@ -45,6 +47,8 @@ export function getAgentSessionProvider(sessionResource: URI | string): AgentSes
+ 		case AgentSessionProviders.Claude:
+ 		case AgentSessionProviders.Codex:
+ 		case AgentSessionProviders.AgentHostCopilot:
++		case AgentSessionProviders.AgentHostClaude:
++		case AgentSessionProviders.AgentHostCodex:
+ 			return type;
+ 		default:
+ 			return undefined;
+@@ -60,8 +64,10 @@ export function getAgentSessionProviderName(provider: AgentSessionTarget): strin
+ 		case AgentSessionProviders.Cloud:
+ 			return localize('chat.session.providerLabel.cloud', "Cloud");
+ 		case AgentSessionProviders.Claude:
++		case AgentSessionProviders.AgentHostClaude:
+ 			return 'Claude';
+ 		case AgentSessionProviders.Codex:
++		case AgentSessionProviders.AgentHostCodex:
+ 			return 'Codex';
+ 		case AgentSessionProviders.Growth:
+ 			return 'Growth';
+diff --git a/src/vs/workbench/contrib/chat/common/chatSessionsService.ts b/src/vs/workbench/contrib/chat/common/chatSessionsService.ts
+index 193c815c90a..8efda53776c 100644
+--- a/src/vs/workbench/contrib/chat/common/chatSessionsService.ts
++++ b/src/vs/workbench/contrib/chat/common/chatSessionsService.ts
+@@ -302,6 +302,8 @@ export namespace SessionType {
+ 	export const Codex = 'openai-codex';
+ 	export const Growth = 'copilot-growth';
+ 	export const AgentHostCopilot = 'agent-host-copilotcli';
++	export const AgentHostClaude = 'agent-host-claude';
++	export const AgentHostCodex = 'agent-host-codex';
+ }
+ 
+ /**

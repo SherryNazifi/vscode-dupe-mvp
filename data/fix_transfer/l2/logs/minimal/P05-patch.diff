@@ -1,0 +1,13 @@
+diff --git a/src/vs/base/browser/ui/dialog/dialog.ts b/src/vs/base/browser/ui/dialog/dialog.ts
+index 3169c8326c3..e2c68a4214e 100644
+--- a/src/vs/base/browser/ui/dialog/dialog.ts
++++ b/src/vs/base/browser/ui/dialog/dialog.ts
+@@ -579,6 +579,8 @@ export class Dialog extends Disposable {
+ 			// eslint-disable-next-line no-restricted-syntax
+ 			for (const el of [...this.messageContainer.getElementsByTagName('a'), ...this.footerContainer?.getElementsByTagName('a') ?? []]) {
+ 				el.style.color = linkFgColor;
++				// Ensure links are distinguishable by more than just color (WCAG 1.4.1)
++				el.style.textDecoration = 'underline';
+ 			}
+ 		}
+ 

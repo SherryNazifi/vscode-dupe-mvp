@@ -1,0 +1,15 @@
+$ cd build && node --test lib/test/l2_P18_issueB.test.ts
+▶ L2 P18 issue B: generated ADML must be valid XML
+  ✔ control: the rendered ADML includes the chat plugin policy strings B points at (6.693792ms)
+  ✔ BUG: en-us/VSCode.adml is well-formed XML (9.927958ms)
+✔ L2 P18 issue B: generated ADML must be valid XML (17.179583ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.670333
+
+[exit 0]

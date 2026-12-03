@@ -1,0 +1,81 @@
+$ cd build && node --test lib/test/policyConversion.test.ts
+▶ Policy E2E conversion
+  ✔ should render macOS policy profile from policies list (11.490542ms)
+  ✔ should render macOS manifest from policies list (0.927667ms)
+  ✖ should render Windows ADMX from policies list (1.108ms)
+  ✖ should render Windows ADML from policies list (0.408417ms)
+  ✔ should render macOS manifest with fr-fr locale (1.881959ms)
+  ✖ should render Windows ADML with fr-fr locale (0.422625ms)
+  ✔ should render Linux policy JSON from policies list (3.061167ms)
+  ✔ should successfully parse the checked-in policyData.jsonc (3.050875ms)
+  ✔ ObjectPolicy.from accepts a union type (e.g. array | null) (0.103084ms)
+  ✖ descriptions containing angle brackets are escaped in ADML output (#320551) (0.150584ms)
+✖ Policy E2E conversion (23.536875ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 6
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.702458
+
+✖ failing tests:
+
+test at lib/test/policyConversion.test.ts:432:2
+✖ should render Windows ADMX from policies list (1.108ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:434:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+test at lib/test/policyConversion.test.ts:444:2
+✖ should render Windows ADML from policies list (0.408417ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:446:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+test at lib/test/policyConversion.test.ts:481:2
+✖ should render Windows ADML with fr-fr locale (0.422625ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:483:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+test at lib/test/policyConversion.test.ts:537:2
+✖ descriptions containing angle brackets are escaped in ADML output (#320551) (0.150584ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:573:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+[exit 1]

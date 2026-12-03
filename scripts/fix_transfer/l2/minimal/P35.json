@@ -1,0 +1,8 @@
+{"pair": "P35", "wt": "~/vscode-l2/wt-P25", "node": "22.22.1",
+ "pre": "fc7b94135a4026951b8a93f00236449568891bc3", "fix": "614fb12a9394d55abfba75818fe8fdf5ca2d58d1",
+ "exclude": "(/test/|\\.test\\.ts$|\\.spec\\.tsx?$)",
+ "install": [["scripts/fix_transfer/l2/P35/l2_P35_issueA.test.ts", "src/vs/workbench/contrib/customEditor/test/browser/l2_P35_issueA.test.ts"], ["scripts/fix_transfer/l2/P35/l2_P35_issueB.test.ts", "src/vs/workbench/contrib/customEditor/test/browser/l2_P35_issueB.test.ts"]],
+ "prep": "npm run transpile-client",
+ "a_test": "./scripts/test.sh --run src/vs/workbench/contrib/customEditor/test/browser/l2_P35_issueA.test.ts",
+ "b_test": "./scripts/test.sh --run src/vs/workbench/contrib/customEditor/test/browser/l2_P35_issueB.test.ts",
+ "a_test_source": "written: behaviour of A's report (CustomEditorInput.create on dirty untitled markdown keeps the text)"}

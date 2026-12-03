@@ -1,0 +1,23 @@
+$ cd build && node --test lib/test/policyConversion.test.ts
+▶ Policy E2E conversion
+  ✔ should render macOS policy profile from policies list (10.369583ms)
+  ✔ should render macOS manifest from policies list (0.727833ms)
+  ✔ should render Windows ADMX from policies list (0.7535ms)
+  ✔ should render Windows ADML from policies list (0.492459ms)
+  ✔ should render macOS manifest with fr-fr locale (0.4315ms)
+  ✔ should render Windows ADML with fr-fr locale (0.890166ms)
+  ✔ should render Linux policy JSON from policies list (0.692917ms)
+  ✔ should successfully parse the checked-in policyData.jsonc (2.59275ms)
+  ✔ ObjectPolicy.from accepts a union type (e.g. array | null) (0.097625ms)
+  ✔ descriptions containing angle brackets are escaped in ADML output (#320551) (0.140708ms)
+✔ Policy E2E conversion (17.853375ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.477833
+
+[exit 0]

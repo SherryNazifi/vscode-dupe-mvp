@@ -1,0 +1,43 @@
+$ cd build && node --test lib/test/policyConversion.test.ts
+▶ Policy E2E conversion
+  ✔ should render macOS policy profile from policies list (11.069625ms)
+  ✔ should render macOS manifest from policies list (1.028375ms)
+  ✔ should render Windows ADMX from policies list (0.945042ms)
+  ✔ should render Windows ADML from policies list (0.584792ms)
+  ✔ should render macOS manifest with fr-fr locale (0.648833ms)
+  ✔ should render Windows ADML with fr-fr locale (0.998625ms)
+  ✔ should render Linux policy JSON from policies list (0.664667ms)
+  ✔ should successfully parse the checked-in policyData.jsonc (2.355583ms)
+  ✔ ObjectPolicy.from accepts a union type (e.g. array | null) (0.087875ms)
+  ✖ descriptions containing angle brackets are escaped in ADML output (#320551) (0.37725ms)
+✖ Policy E2E conversion (19.543166ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.482458
+
+✖ failing tests:
+
+test at lib/test/policyConversion.test.ts:537:2
+✖ descriptions containing angle brackets are escaped in ADML output (#320551) (0.37725ms)
+  AssertionError [ERR_ASSERTION]: angle brackets in descriptions must be XML-escaped
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:578:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+[exit 1]

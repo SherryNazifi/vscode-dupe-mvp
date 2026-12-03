@@ -1,0 +1,23 @@
+$ ./scripts/test.sh --run src/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueA.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/vscode/.build/crashes'
+[67358:1203/115704.227397:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[67358:1203/115704.555015:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:67374) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:67374) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:67374) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P21 issue A: sessions filter shows agent id instead of name[0m
+  [32m  ✔[0m[90m control: Copilot CLI agent-host entry is not shown as its raw id[0m
+  [32m  ✔[0m[90m BUG A: Claude agent-host entry shows "Claude"[0m
+  [32m  ✔[0m[90m BUG A: Codex agent-host entry shows "Codex"[0m
+
+
+[92m [0m[32m 4 passing[0m[90m (2ms)[0m
+
+
+[exit 0]

@@ -1,0 +1,47 @@
+$ cd extensions/copilot && npx vitest --run src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx
+npm warn Unknown project config "timeout". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.6 /Users/shahrzadnazifi/vscode-l2/vscode/extensions/copilot
+
+ ❯ src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx (2 tests | 2 failed) 4ms
+   × L2 P41 issue A: F2 rename cancelled by a pop-up > control: manual invoke with quota exceeded reaches the dialog code path 3ms
+     → RenameSuggestionsProvider.shouldShowQuotaExceededDialog is not a function
+   × L2 P41 issue A: F2 rename cancelled by a pop-up > BUG A: pressing F2 (automatic trigger) must not open a pop-up that cancels the rename 0ms
+     → RenameSuggestionsProvider.shouldShowQuotaExceededDialog is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx > L2 P41 issue A: F2 rename cancelled by a pop-up > control: manual invoke with quota exceeded reaches the dialog code path
+TypeError: RenameSuggestionsProvider.shouldShowQuotaExceededDialog is not a function
+ ❯ RenameSuggestionsProvider.provideNewSymbolNames src/extension/renameSuggestions/node/renameSuggestionsProvider.ts:161:37
+    159|       // For automatic triggers (e.g., when pressing F2), showing a mo…
+    160|       // rename widget and cancels the user's rename action - see http…
+    161|       if (RenameSuggestionsProvider.shouldShowQuotaExceededDialog(trig…
+       |                                     ^
+    162|        await this._notificationService.showQuotaExceededDialog({ isNoA…
+    163|       }
+ ❯ src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx:47:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx > L2 P41 issue A: F2 rename cancelled by a pop-up > BUG A: pressing F2 (automatic trigger) must not open a pop-up that cancels the rename
+TypeError: RenameSuggestionsProvider.shouldShowQuotaExceededDialog is not a function
+ ❯ RenameSuggestionsProvider.provideNewSymbolNames src/extension/renameSuggestions/node/renameSuggestionsProvider.ts:161:37
+    159|       // For automatic triggers (e.g., when pressing F2), showing a mo…
+    160|       // rename widget and cancels the user's rename action - see http…
+    161|       if (RenameSuggestionsProvider.shouldShowQuotaExceededDialog(trig…
+       |                                     ^
+    162|        await this._notificationService.showQuotaExceededDialog({ isNoA…
+    163|       }
+ ❯ src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx:54:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:58:18
+   Duration  888ms (transform 498ms, setup 0ms, collect 708ms, tests 4ms, environment 0ms, prepare 35ms)
+
+
+[exit 1]

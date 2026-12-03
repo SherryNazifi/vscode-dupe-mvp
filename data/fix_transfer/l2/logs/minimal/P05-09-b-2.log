@@ -1,0 +1,37 @@
+$ ./scripts/test.sh --run src/vs/base/test/browser/l2_P05_issueB.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/vscode/.build/crashes'
+[66642:1203/115608.208394:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[66642:1203/115608.530224:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:66649) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:66649) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:66649) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P05 issue B: screen reader hears command text on settings link[0m
+  [32m  ✔[0m[90m control: the link is rendered with its visible name and still targets the settings command[0m
+  [31m  1) BUG: no accessible attribute exposes the internal command URI[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (14ms)[0m
+[31m  1 failing[0m
+
+[0m  1) L2 P05 issue B: screen reader hears command text on settings link
+       BUG: no accessible attribute exposes the internal command URI:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [31m-false[0m
+      [32m+true[0m
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: title="command:workbench.action.openSettings?%5B%22chat.permissions.default%22%5D" exposes the command URI
+      at Context.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/test/browser/l2_P05_issueB.test.js:27:14)
+[0m
+
+
+
+[exit 1]

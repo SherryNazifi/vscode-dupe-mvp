@@ -1,0 +1,9 @@
+{"pair": "P41", "wt": "~/vscode-l2/vscode", "node": "24.15.0",
+ "pre": "213276c894abb9667bfe271916a9adae92cb5011", "fix": "0792eee2f529e4498a61e1cb3b0c0dc3db4f748d",
+ "exclude": "(/test/|\\.test\\.ts$|\\.spec\\.tsx?$)",
+ "install": [["scripts/fix_transfer/l2/P41/l2_P41_issueA.spec.tsx", "extensions/copilot/src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx"],
+             ["scripts/fix_transfer/l2/P41/l2_P41_issueB.spec.tsx", "extensions/copilot/src/extension/renameSuggestions/test/node/l2_P41_issueB.spec.tsx"]],
+ "prep": "",
+ "a_test": "cd extensions/copilot && npx vitest --run src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx",
+ "b_test": "cd extensions/copilot && npx vitest --run src/extension/renameSuggestions/test/node/l2_P41_issueB.spec.tsx",
+ "a_test_source": "written: behaviour test via provideNewSymbolNames (F2 automatic trigger + quota: no dialog). Nearly identical to B's test because A and B report the same behaviour. Fix's own tests call a helper that does not exist before the fix."}

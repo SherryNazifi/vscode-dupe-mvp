@@ -1,0 +1,49 @@
+$ ./scripts/test.sh --run src/vs/workbench/services/untitled/test/browser/untitledTextEditor.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/wt-P25/.build/crashes'
+[78377:1203/120047.397959:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:78394) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:78394) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:78394) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  Untitled text editors[0m
+  [32m  ✔[0m[90m basics[0m
+  [32m  ✔[0m[90m associated resource is dirty[0m
+  [32m  ✔[0m[90m no longer dirty when content gets empty (not with associated resource)[0m
+  [32m  ✔[0m[90m via create options[0m
+  [32m  ✔[0m[90m associated path remains dirty when content gets empty[0m
+  [32m  ✔[0m[90m initial content is dirty[0m
+  [32m  ✔[0m[90m created with files.defaultLanguage setting[0m
+  [32m  ✔[0m[90m created with files.defaultLanguage setting (${activeEditorLanguage})[0m
+  [32m  ✔[0m[90m created with language overrides files.defaultLanguage setting[0m
+  [32m  ✔[0m[90m can change language afterwards[0m
+  [32m  ✔[0m[90m remembers that language was set explicitly[0m
+  [32m  ✔[0m[90m remembers that language was set explicitly if set by another source (i.e. ModelService)[0m
+  [32m  ✔[0m[90m Language is not set explicitly if set by language detection source[0m
+  [32m  ✔[0m[90m service#onDidChangeEncoding[0m
+  [32m  ✔[0m[90m service#onDidChangeLabel[0m
+  [32m  ✔[0m[90m service#onWillDispose[0m
+  [32m  ✔[0m[90m service#getValue[0m
+  [32m  ✔[0m[90m model#onDidChangeContent[0m
+  [32m  ✔[0m[90m model#onDidRevert and input disposed when reverted[0m
+  [32m  ✔[0m[90m model#onDidChangeName and input name[0m
+  [32m  ✔[0m[90m model#onDidChangeDirty[0m
+  [32m  ✔[0m[90m model#onDidChangeEncoding[0m
+  [32m  ✔[0m[90m canDispose with dirty model[0m
+
+[0m  UntitledTextEditorWorkingCopyEditorHandler[0m
+  [32m  ✔[0m[90m handles only untitled working copies with no type id[0m
+  [32m  ✔[0m[90m isOpen matches UntitledTextEditorInput with same resource[0m
+  [32m  ✔[0m[90m isOpen matches non-UntitledTextEditorInput editors with same untitled resource[0m
+  [32m  ✔[0m[90m isOpen does not match editors with different resource[0m
+  [32m  ✔[0m[90m isOpen returns false for non-untitled working copies[0m
+
+
+[92m [0m[32m 29 passing[0m[90m (70ms)[0m
+
+
+[exit 0]

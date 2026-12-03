@@ -1,0 +1,14 @@
+$ cd extensions/copilot && npx vitest --run src/extension/renameSuggestions/test/node/l2_P41_issueB.spec.tsx
+npm warn Unknown project config "timeout". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.6 /Users/shahrzadnazifi/vscode-l2/vscode/extensions/copilot
+
+ ✓ src/extension/renameSuggestions/test/node/l2_P41_issueB.spec.tsx (2 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:58:19
+   Duration  889ms (transform 501ms, setup 0ms, collect 710ms, tests 2ms, environment 0ms, prepare 34ms)
+
+
+[exit 0]

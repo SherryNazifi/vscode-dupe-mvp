@@ -1,0 +1,50 @@
+$ cd build && node --test lib/test/l2_P18_issueB.test.ts
+▶ L2 P18 issue B: generated ADML must be valid XML
+  ✔ control: the rendered ADML includes the chat plugin policy strings B points at (6.497958ms)
+  ✖ BUG: en-us/VSCode.adml is well-formed XML (24.716625ms)
+✖ L2 P18 issue B: generated ADML must be valid XML (32.183792ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.625333
+
+✖ failing tests:
+
+test at lib/test/l2_P18_issueB.test.ts:85:2
+✖ BUG: en-us/VSCode.adml is well-formed XML (24.716625ms)
+  AssertionError [ERR_ASSERTION]: xmllint rejected the ADML:
+  /var/folders/_k/2pqz89sj1x52jg1c46d6w1c00000gn/T/l2-p18-Y5LKNp/VSCode.adml:31: parser error : Opening and ending tag mismatch: url line 31 and string
+  s are GitHub shorthand (`owner/repo[#ref]`) or Git URIs (`<url>[#ref]`).</string
+                                                                                 ^
+  /var/folders/_k/2pqz89sj1x52jg1c46d6w1c00000gn/T/l2-p18-Y5LKNp/VSCode.adml:64: parser error : Opening and ending tag mismatch: marketplace line 64 and string
+  s in `<plugin>@<marketplace>` form; values enable or disable the plugin.</string
+                                                                                 ^
+  /var/folders/_k/2pqz89sj1x52jg1c46d6w1c00000gn/T/l2-p18-Y5LKNp/VSCode.adml:118: parser error : Opening and ending tag mismatch: plugin line 64 and stringTable
+  		</stringTable>
+  		              ^
+  /var/folders/_k/2pqz89sj1x52jg1c46d6w1c00000gn/T/l2-p18-Y5LKNp/VSCode.adml:156: parser error : Opening and ending tag mismatch: string line 64 and resources
+  	</resources>
+  	            ^
+  /var/folders/_k/2pqz89sj1x52jg1c46d6w1c00000gn/T/l2-p18-Y5LKNp/VSCode.adml:157: parser error : Opening and ending tag mismatch: string line 31 and policyDefinitionResources
+  </policyDefinitionResources>
+                              ^
+  /var/folders/_k/2pqz89sj1x52jg1c46d6w1c00000gn/T/l2-p18-Y5LKNp/VSCode.adml:158: parser error : Premature end of data in tag stringTable line 6
+  
+  ^
+  
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/l2_P18_issueB.test.ts:87:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+[exit 1]

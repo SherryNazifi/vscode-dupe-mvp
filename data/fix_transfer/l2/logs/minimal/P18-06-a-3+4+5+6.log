@@ -1,0 +1,123 @@
+$ cd build && node --test lib/test/policyConversion.test.ts
+▶ Policy E2E conversion
+  ✖ should render macOS policy profile from policies list (8.114167ms)
+  ✖ should render macOS manifest from policies list (0.370667ms)
+  ✖ should render Windows ADMX from policies list (0.699667ms)
+  ✖ should render Windows ADML from policies list (0.209709ms)
+  ✖ should render macOS manifest with fr-fr locale (0.278625ms)
+  ✖ should render Windows ADML with fr-fr locale (0.180792ms)
+  ✔ should render Linux policy JSON from policies list (8.669792ms)
+  ✔ should successfully parse the checked-in policyData.jsonc (4.084125ms)
+  ✔ ObjectPolicy.from accepts a union type (e.g. array | null) (0.101708ms)
+  ✖ descriptions containing angle brackets are escaped in ADML output (#320551) (0.134458ms)
+✖ Policy E2E conversion (24.622833ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 3
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.216292
+
+✖ failing tests:
+
+test at lib/test/policyConversion.test.ts:398:2
+✖ should render macOS policy profile from policies list (8.114167ms)
+  ReferenceError: escapeXml is not defined
+      at renderProfileString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:41:2)
+      at BooleanPolicy.renderProfileManifestValue (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/booleanPolicy.ts:57:11)
+      at BooleanPolicy.renderProfileManifest (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/basePolicy.ts:70:8)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:178:17
+      at Array.map (<anonymous>)
+      at renderProfileManifest (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:177:42)
+      at renderMacOSPolicy (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:273:48)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:400:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+
+test at lib/test/policyConversion.test.ts:410:2
+✖ should render macOS manifest from policies list (0.370667ms)
+  ReferenceError: escapeXml is not defined
+      at renderProfileString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:41:2)
+      at BooleanPolicy.renderProfileManifestValue (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/booleanPolicy.ts:57:11)
+      at BooleanPolicy.renderProfileManifest (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/basePolicy.ts:70:8)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:178:17
+      at Array.map (<anonymous>)
+      at renderProfileManifest (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:177:42)
+      at renderMacOSPolicy (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:273:48)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:412:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+
+test at lib/test/policyConversion.test.ts:432:2
+✖ should render Windows ADMX from policies list (0.699667ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:434:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+test at lib/test/policyConversion.test.ts:444:2
+✖ should render Windows ADML from policies list (0.209709ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:446:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+test at lib/test/policyConversion.test.ts:460:2
+✖ should render macOS manifest with fr-fr locale (0.278625ms)
+  ReferenceError: escapeXml is not defined
+      at renderProfileString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:41:2)
+      at BooleanPolicy.renderProfileManifestValue (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/booleanPolicy.ts:57:11)
+      at BooleanPolicy.renderProfileManifest (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/basePolicy.ts:70:8)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:178:17
+      at Array.map (<anonymous>)
+      at renderProfileManifest (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:177:42)
+      at renderMacOSPolicy (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:273:48)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:462:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+
+test at lib/test/policyConversion.test.ts:481:2
+✖ should render Windows ADML with fr-fr locale (0.180792ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:483:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+test at lib/test/policyConversion.test.ts:537:2
+✖ descriptions containing angle brackets are escaped in ADML output (#320551) (0.134458ms)
+  ReferenceError: escapeXml is not defined
+      at renderADMLString (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:23:51)
+      at file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:26
+      at Array.map (<anonymous>)
+      at renderADML (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:78:17)
+      at renderGP (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/policies/render.ts:290:37)
+      at TestContext.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P18/build/lib/test/policyConversion.test.ts:573:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+
+[exit 1]

@@ -1,0 +1,65 @@
+$ ./scripts/test.sh --run src/vs/base/test/browser/l2_P05_issueA.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/vscode/.build/crashes'
+[66361:1203/115543.365006:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[66361:1203/115543.687857:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:66366) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:66366) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:66366) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P05 issue A: dialog link distinguished only by colour[0m
+  [31m  1) control: the dialog colours the link (the styling loop reaches it)[0m
+  [31m  2) BUG A: the link has a non-colour cue (underline)[0m
+
+
+[92m [0m[32m 1 passing[0m[90m (10ms)[0m
+[31m  2 failing[0m
+
+[0m  1) L2 P05 issue A: dialog link distinguished only by colour
+       control: the dialog colours the link (the styling loop reaches it):
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+[0m[90m
+  ReferenceError: isCommandUri is not defined
+  Please report this to https://github.com/markedjs/marked.
+      at _Renderer.link (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/markdownRenderer.js:69:38)
+      at _Parser.parseInline (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:2030:37)
+      at _Renderer.paragraph (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/markdownRenderer.js:53:30)
+      at _Parser.parse (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:1966:42)
+      at parse (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:1906:23)
+      at Marked.parse (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:2384:28)
+      at renderMarkdown (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/markdownRenderer.js:128:39)
+      at Object.renderBody (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/test/browser/l2_P05_issueA.test.js:20:36)
+      at new Dialog (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/ui/dialog/dialog.js:80:20)
+      at openDialogLink (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/test/browser/l2_P05_issueA.test.js:18:15)
+[0m
+[0m  2) L2 P05 issue A: dialog link distinguished only by colour
+       BUG A: the link has a non-colour cue (underline):
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+[0m[90m
+  ReferenceError: isCommandUri is not defined
+  Please report this to https://github.com/markedjs/marked.
+      at _Renderer.link (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/markdownRenderer.js:69:38)
+      at _Parser.parseInline (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:2030:37)
+      at _Renderer.paragraph (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/markdownRenderer.js:53:30)
+      at _Parser.parse (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:1966:42)
+      at parse (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:1906:23)
+      at Marked.parse (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/common/marked/marked.js:2384:28)
+      at renderMarkdown (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/markdownRenderer.js:128:39)
+      at Object.renderBody (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/test/browser/l2_P05_issueA.test.js:20:36)
+      at new Dialog (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/browser/ui/dialog/dialog.js:80:20)
+      at openDialogLink (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/base/test/browser/l2_P05_issueA.test.js:18:15)
+[0m
+
+
+
+[exit 1]

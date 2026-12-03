@@ -2,27 +2,31 @@
 
 Last updated: 2026-12-03
 
-## Repository layout (commit 52b1ce3)
-- `data/` split into subfolders (README "Repository layout"); scripts open data only via
-  `data_path()` in `scripts/paths.py`. Outputs verified byte-identical before/after the move.
-
 ## Fix-transfer feasibility test
-- Canonical fixes: 66/264 canonicals have one (25.0%, Wilson 20.2–30.6); 56 PR closer,
-  2 commit, 8 linked PR. Pairs: 108/386 (28.0%); excluding non-defect canonicals 88/339 (26.0%).
-- 53 of 118 `COMPLETED` canonicals have no recorded fix; #310079 returns 404.
-- Sample: 25 pairs, one per canonical, fix in microsoft/vscode, `bug` canonical, fix <= 300 lines,
-  top by embedding similarity (0.999–0.548). 7 canonicals in `MANUAL_EXCLUDE` with reasons
-  (3 installer-only fixes swapped out). Model-assisted, not a human verdict.
-- Review sheet `data/fix_transfer/review-fix-transfer.jsonl` now filled by Claude (2026-12-03,
-  at user's request): `human_verdict`/`human_notes` renamed to `verdict`/`notes`; all check_*
-  filled. **All verdicts are model judgments, not human labels**; every row carries
-  `"reviewer": "claude-model"` and the .md opens with the same statement.
-  Generator script + .md header renamed to match.
-  CLAUDE.md has a temporary exception for this file; remove it when the user says so.
-- Verdicts: keep 7, keep_hard_to_test 13, partial 1 (#8), unclear 3 (#7, #17, #20), swap 1
-  (#10: different leak site). Usable (keep*) 20/25 = 80% (Wilson 61–91%).
-  Pairs 1–2 are double-submissions. All 4 "filed after fix" flags checked: versions predate fix.
-- Next: replace #10 (and possibly #7, #17, #20); write failing tests for the 7 `keep` pairs first.
+- Canonical fixes: 66/264 have one (25.0%, 20.2–30.6); pairs 108/386 (28.0%); 53/118 COMPLETED lack one.
+- Sample: 25 pairs, one per canonical, `bug`, fix <= 300 lines, top by similarity;
+  7 canonicals in `MANUAL_EXCLUDE` with reasons. Model-assisted, not a human verdict.
+- `review-fix-transfer.jsonl` filled by Claude at user's request (`reviewer: claude-model`;
+  model judgments, not human labels; CLAUDE.md temporary exception). keep 7, keep_hard_to_test 13,
+  partial 1, unclear 3, swap 1 → usable 20/25 = 80% (61–91%).
+
+## L2 executable tests (2026-12-03; `scripts/fix_transfer/l2/`, `data/fix_transfer/l2/`)
+- Clone + 7 worktrees in `~/vscode-l2/` (kept; reused); portable Node 22.22.1/24.15/24.17/24.18.
+- Rule: B's test must fail on A's parent with a passing control (`record_result.py` enforces).
+  Outcomes stated in advance: `preregistration-2026-12-03.md`. Summary: `l2-results.md`.
+- First 6 (picked for easy testing, all blind "transfers"): all transfer. Dup P41, P25, P35 3/3;
+  non-dup P18, P05, P21 3/3 (each 44–100%).
+- Negative controls (non-dups blind "does_not_transfer"): 6 tried, 2 evaluable, both do NOT
+  transfer: P40, P29 (0/2, 0–66%). P29's B test passes on B's own later fix (validity check).
+  cannot_evaluate 4: P33 (needs live agent host), P42 (no fail-before test in time box),
+  P39 (missing feature), P16 (Chromium menu). L2 agrees with blind verdict 8/8 evaluable.
+- Minimal-fix (`minimal_fix.py`, 1-minimal hunk set for A's test, then B): as predicted.
+  Co-fixes P05 (3→1 hunk), P21 (8→4) → B fails. P41 (2→2), P25 (2→2), P35 (7→1), P18 (7→2)
+  → B passes. P35 with the fix's own test (backup tabs, 7→1 other hunk) → B fails: the
+  answer depends on whether A's test covers A's report.
+- Caveats: tests by Claude, not blind to group for these pairs; P41/P35 A and B tests nearly
+  identical; P40 mechanism inferred from code; some runs reuse node_modules from nearby commits.
+- Next: P03 duplicate; more evaluable negative controls; human check of B-test realism.
 
 ## Blind fix-transfer set (2026-12-03; scripts and outputs in `scripts/fix_transfer/`, `data/fix_transfer/`)
 - 24 duplicates + 25 hard non-duplicates (3 human-verified, 22 unverified), 49 shuffled pairs;
@@ -40,12 +44,11 @@ Last updated: 2026-12-03
   `judge-baseline-results.md`. Gate 0.90: A correct 32/46 vs B 35/46, McNemar p = 0.51
   (all 49: 32 vs 38, p = 0.15) — no significant difference. AUC A 0.85, B 0.84: the diff
   raises scores (non-dup median 0.24 → 0.79) rather than separating better. B ≈ review (38 vs 37).
-- Next: human check of P18, P20; failing tests for "transfers" duplicate pairs.
+- Next: human check of P18, P20 (L2 now supports P18 as a duplicate).
 
 ## Duplicate-detection results (commit 3c7f381)
 - Labeled duplicate base rate, Nov 2025 – Oct 2026: 2,366 / 43,840 = 5.4% (5.2–5.6%). Lower bound.
-- Flag precision at that rate (Cat-3 recall 47/100): raw FP 58/200 → 8.5%;
-  corrected FP 20/200 → 21.1%.
+- Flag precision at that rate (Cat-3 recall 47/100): raw FP 58/200 → 8.5%; corrected 20/200 → 21.1%.
 - Calibration vs fixed gate (query_only, 0.90): no method differs significantly.
   Raw gate 35/67 vs logreg 38/67 (p = 0.74); corrected 43/88 vs 55/88 (p = 0.30).
 

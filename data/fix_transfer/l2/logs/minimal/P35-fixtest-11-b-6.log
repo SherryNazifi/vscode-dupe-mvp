@@ -1,0 +1,42 @@
+$ ./scripts/test.sh --run src/vs/workbench/contrib/customEditor/test/browser/l2_P35_issueB.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/wt-P25/.build/crashes'
+[80863:1203/120101.848627:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:80977) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:80977) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:80977) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P35 issue B: markdown preview on unsaved untitled file loses the text[0m
+  [32m  ✔[0m[90m control: the custom editor input was created for this untitled model and captured its text[0m
+  [31m  1) BUG: after opening the preview the untitled document still holds the user's text[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (18ms)[0m
+[31m  1 failing[0m
+
+[0m  1) L2 P35 issue B: markdown preview on unsaved untitled file loses the text
+       BUG: after opening the preview the untitled document still holds the user's text:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [32m+# My unsaved notes[0m
+      [32m+[0m
+      [32m+Do not lose this.[0m
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - '# My unsaved notes\n\nDo not lose this.'
+  
+      at Context.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/customEditor/test/browser/l2_P35_issueB.test.js:39:12)
+[0m
+
+
+
+[exit 1]

@@ -1,0 +1,20 @@
+commit c5fe8765ba031b9f13af4de8d27f09d398006fcf
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/vscode/.build/crashes'
+[12321:1203/113937.866599:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[12321:1203/113938.199576:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:12327) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:12327) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:12327) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P05 issue B: screen reader hears command text on settings link[0m
+  [32m  ✔[0m[90m control: the link is rendered with its visible name and still targets the settings command[0m
+  [32m  ✔[0m[90m BUG: no accessible attribute exposes the internal command URI[0m
+
+
+[92m [0m[32m 3 passing[0m[90m (12ms)[0m
+

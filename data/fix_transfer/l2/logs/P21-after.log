@@ -1,0 +1,21 @@
+commit 159ddea953f15e3f3ef177e52515bb3f6279dd60
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/vscode/.build/crashes'
+[30027:1203/114323.251048:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[30027:1203/114323.581685:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:30036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:30036) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:30036) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P21 issue B: target picker icon for non-Copilot agent-host agents[0m
+  [32m  ✔[0m[90m control: Copilot CLI agent-host session shows the Copilot icon[0m
+  [32m  ✔[0m[90m BUG: Claude agent-host session shows the Claude icon, not the generic extensions icon[0m
+  [32m  ✔[0m[90m BUG: Codex agent-host session shows the Codex (OpenAI) icon, not the generic extensions icon[0m
+
+
+[92m [0m[32m 4 passing[0m[90m (2ms)[0m
+

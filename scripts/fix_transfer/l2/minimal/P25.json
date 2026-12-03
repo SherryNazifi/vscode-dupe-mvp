@@ -1,0 +1,10 @@
+{"pair": "P25", "wt": "~/vscode-l2/wt-P25", "node": "22.22.1",
+ "pre": "b3b683119a2c9c470c506e89e10c4762def2c4a2", "fix": "5289257589967e4b9b361eb000a4be551610deee",
+ "exclude": "(/test/|\\.test\\.ts$|\\.spec\\.tsx?$)",
+ "install": [["scripts/fix_transfer/l2/P25/fix_own_treeSitterCommandParser.test.ts", "src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.ts"],
+             ["scripts/fix_transfer/l2/P25/l2_P25_issueB.test.ts", "src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/l2_P25_issueB.test.ts"]],
+ "prep": "npm run transpile-client",
+ "a_test": "./scripts/test.sh --run src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.ts",
+ "b_test": "./scripts/test.sh --run src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/l2_P25_issueB.test.ts",
+ "a_test_source": "fix's own test file (treeSitterCommandParser.test.ts at the fix commit; new POSIX --flag=value tests with git log --format commands, not B's git show command), fails before",
+ "dependency_note": "worktree node_modules built at P35's parent (fc7b941), not P25's parent; @vscode/tree-sitter-wasm version identical"}

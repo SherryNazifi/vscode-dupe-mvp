@@ -1,0 +1,60 @@
+$ ./scripts/test.sh --run src/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueB.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/vscode/.build/crashes'
+[66849:1203/115624.513227:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[66849:1203/115624.835327:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:66856) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:66856) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:66856) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P21 issue B: target picker icon for non-Copilot agent-host agents[0m
+  [32m  ✔[0m[90m control: Copilot CLI agent-host session shows the Copilot icon[0m
+  [31m  1) BUG: Claude agent-host session shows the Claude icon, not the generic extensions icon[0m
+  [31m  2) BUG: Codex agent-host session shows the Codex (OpenAI) icon, not the generic extensions icon[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (2ms)[0m
+[31m  2 failing[0m
+
+[0m  1) L2 P21 issue B: target picker icon for non-Copilot agent-host agents
+       BUG: Claude agent-host session shows the Claude icon, not the generic extensions icon:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [31m-extensions[0m
+      [32m+claude[0m
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'extensions'
+  - 'claude'
+  
+      at Context.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueB.test.js:18:12)
+[0m
+[0m  2) L2 P21 issue B: target picker icon for non-Copilot agent-host agents
+       BUG: Codex agent-host session shows the Codex (OpenAI) icon, not the generic extensions icon:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [31m-extensions[0m
+      [32m+openai[0m
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'extensions'
+  - 'openai'
+  
+      at Context.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/vscode/out/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueB.test.js:21:12)
+[0m
+
+
+
+[exit 1]

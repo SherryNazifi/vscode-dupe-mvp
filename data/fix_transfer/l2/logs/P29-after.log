@@ -1,0 +1,33 @@
+commit d13a45f205815cad2ef28930209934860f77a569
+npm warn Unknown project config "timeout". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v4.1.9 /Users/shahrzadnazifi/vscode-l2/wt-P29/extensions/copilot
+
+ ❯ src/extension/inlineEdits/test/node/l2_P29_issueB.spec.ts (2 tests | 1 failed) 11ms
+     × BUG: a network error (firewall/proxy) does not escape getNextEdit as an unexpected error 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/extension/inlineEdits/test/node/l2_P29_issueB.spec.ts > L2 P29 issue B: NES network error escapes as unhandled error > BUG: a network error (firewall/proxy) does not escape getNextEdit as an unexpected error
+AssertionError: promise rejected "Error: An unexpected error occurred: {"ty…" instead of resolving
+ ❯ src/extension/inlineEdits/test/node/l2_P29_issueB.spec.ts:107:57
+    105|   });
+    106|   expect(networkError).toBeInstanceOf(NoNextEditReason.FetchFailure); …
+    107|   await expect(getNextEdit(provider(() => networkError))).resolves.toB…
+       |                                                         ^
+    108|  });
+    109| });
+
+Caused by: Error: An unexpected error occurred: {"type":"networkError","reason":"Please check your firewall rules and network connection then try again. Error Code: net::ERR_CONNECTION_RESET.","requestId":"req-1"}
+ ❯ Object.fromUnknown src/util/common/errors.ts:19:10
+ ❯ mapChatFetcherErrorToNoNextEditReason src/extension/xtab/node/xtabProvider.ts:1632:56
+ ❯ src/extension/inlineEdits/test/node/l2_P29_issueB.spec.ts:100:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  12:05:38
+   Duration  1.28s (transform 1.02s, setup 0ms, import 1.20s, tests 11ms, environment 0ms)
+

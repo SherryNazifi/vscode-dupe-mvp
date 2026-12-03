@@ -1,0 +1,38 @@
+commit f255559214b32c8801227a63adbed4b210487817
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/wt-P40/.build/crashes'
+[87271:1203/120304.873909:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+[87271:1203/120309.717288:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:87287) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:87287) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:87287) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  L2 P40 issue B: in-progress spinner stays paused[0m
+  [32m  ✔[0m[90m control: spinner rendered into a visible row is not paused[0m[31m (302ms)[0m
+  [31m  1) BUG: spinner rendered while the row is detached is not paused once the row is shown[0m
+
+
+[92m [0m[32m 2 passing[0m[90m (913ms)[0m
+[31m  1 failing[0m
+
+[0m  1) L2 P40 issue B: in-progress spinner stays paused
+       BUG: spinner rendered while the row is detached is not paused once the row is shown:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [31m-true[0m
+      [32m+false[0m
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: running session shows a paused spinner
+  
+  true !== false
+  
+      at Context.<anonymous> (file:///Users/shahrzadnazifi/vscode-l2/wt-P40/out/vs/sessions/test/browser/l2_P40_issueB.test.js:43:12)
+[0m
+
+

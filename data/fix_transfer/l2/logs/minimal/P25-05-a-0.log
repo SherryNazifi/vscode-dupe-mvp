@@ -1,0 +1,369 @@
+$ ./scripts/test.sh --run src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.ts
+Found --crash-reporter-directory argument. Setting crashDumps directory to be '/Users/shahrzadnazifi/vscode-l2/wt-P25/.build/crashes'
+[86748:1203/120217.043611:INFO:CONSOLE:2] "The vm module of Node.js is unsupported in Electron's renderer process due to incompatibilities with the Blink rendering engine. Crashes are likely and avoiding the module is highly recommended. This module may be removed in a future release.", source: node:electron/js2c/renderer_init (2)
+(node:86758) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code - OSS Helper (Renderer) --trace-deprecation ...` to show where the warning was created)
+(node:86758) [DEP0025] DeprecationWarning: sys is deprecated. Use util instead.
+(node:86758) ExperimentalWarning: WASI is an experimental feature and might change at any time
+
+[0m[0m
+[0m  Tests are using suiteSetup and setup correctly[0m
+  [32m  ✔[0m[90m assertCleanState - check that registries are clean at the start of test running[0m
+
+[0m  TreeSitterCommandParser[0m
+[0m    extractSubCommands[0m
+[0m      bash[0m
+      [32m  ✔[0m[90m simple commands[0m
+      [32m  ✔[0m[90m commands with &&[0m
+      [32m  ✔[0m[90m commands with ||[0m
+      [32m  ✔[0m[90m commands with semicolons[0m
+      [32m  ✔[0m[90m pipe chains[0m
+      [32m  ✔[0m[90m commands with subshells[0m
+      [32m  ✔[0m[90m complex quoting[0m
+      [32m  ✔[0m[90m escaped characters[0m
+      [32m  ✔[0m[90m background commands[0m
+      [32m  ✔[0m[90m variable assignments[0m
+      [32m  ✔[0m[90m redirections[0m
+      [32m  ✔[0m[90m arithmetic expansion[0m
+      [32m  ✔[0m[90m nested command substitution[0m
+      [32m  ✔[0m[90m mixed operators[0m
+      [32m  ✔[0m[90m parameter expansion[0m
+      [32m  ✔[0m[90m process substitution[0m
+      [32m  ✔[0m[90m brace expansion[0m
+      [32m  ✔[0m[90m tilde expansion[0m
+[0m        control flow and structures[0m
+        [32m  ✔[0m[90m if-then-else[0m
+        [32m  ✔[0m[90m simple iteration[0m
+        [32m  ✔[0m[90m function declaration and call[0m
+        [32m  ✔[0m[90m heredoc with commands[0m
+        [32m  ✔[0m[90m while loop[0m
+        [32m  ✔[0m[90m case statement[0m
+        [32m  ✔[0m[90m until loop[0m
+        [32m  ✔[0m[90m nested conditionals[0m
+        [32m  ✔[0m[90m test command alternatives[0m
+[0m        edge cases[0m
+        [32m  ✔[0m[90m malformed syntax[0m
+        [32m  ✔[0m[90m unmatched parentheses[0m
+        [32m  ✔[0m[90m very long command lines[0m
+        [32m  ✔[0m[90m special characters[0m
+        [32m  ✔[0m[90m multiline with continuations[0m
+        [32m  ✔[0m[90m commands with comments[0m
+        [32m  ✔[0m[90m empty command in chain[0m
+        [32m  ✔[0m[90m trailing operators[0m
+        [32m  ✔[0m[90m only operators[0m
+        [32m  ✔[0m[90m nested quotes[0m
+        [32m  ✔[0m[90m incomplete escape sequences[0m
+        [32m  ✔[0m[90m mixed quote types[0m
+        [32m  ✔[0m[90m deeply nested structures[0m
+        [32m  ✔[0m[90m unicode command names[0m
+        [32m  ✔[0m[90m multi-line[0m
+[0m        real-world scenarios[0m
+        [32m  ✔[0m[90m complex Docker commands[0m
+        [32m  ✔[0m[90m Git workflow commands[0m
+        [32m  ✔[0m[90m npm/yarn workflow commands[0m
+        [32m  ✔[0m[90m build system commands[0m
+        [32m  ✔[0m[90m deployment script[0m
+        [32m  ✔[0m[90m database backup script[0m
+        [32m  ✔[0m[90m log analysis pipeline[0m
+        [32m  ✔[0m[90m conditional installation[0m
+[0m      pwsh[0m
+      [32m  ✔[0m[90m simple commands[0m
+      [32m  ✔[0m[90m commands with semicolons[0m
+      [32m  ✔[0m[90m pipeline commands[0m
+      [32m  ✔[0m[90m command substitution[0m
+      [32m  ✔[0m[90m complex parameters[0m
+      [32m  ✔[0m[90m splatting[0m
+      [32m  ✔[0m[90m here-strings[0m
+      [32m  ✔[0m[90m method calls[0m
+      [32m  ✔[0m[90m complex quoting[0m
+      [32m  ✔[0m[90m array operations[0m
+      [32m  ✔[0m[90m hashtable operations[0m
+      [32m  ✔[0m[90m type casting[0m
+      [32m  ✔[0m[90m regex operations[0m
+      [32m  ✔[0m[90m comparison operators[0m
+      [32m  ✔[0m[90m null-conditional operators[0m
+      [32m  ✔[0m[90m string interpolation[0m
+      [32m  ✔[0m[90m expandable strings[0m
+[0m        Control flow and structures[0m
+        [32m  ✔[0m[90m logical and[0m
+        [32m  ✔[0m[90m foreach with script block[0m
+        [32m  ✔[0m[90m if-else[0m
+        [32m  ✔[0m[90m error handling[0m
+        [32m  ✔[0m[90m switch statement[0m
+        [32m  ✔[0m[90m do-while loop[0m
+        [32m  ✔[0m[90m for loop[0m
+        [32m  ✔[0m[90m foreach loop with range[0m
+        [32m  ✔[0m[90m break and continue[0m
+        [32m  ✔[0m[90m nested try-catch-finally[0m
+        [32m  ✔[0m[90m parallel processing[0m
+[0m        POSIX-style `--flag=value` arguments[0m
+        [31m  1) double-dash flag with quoted value[0m
+        [31m  2) double-dash flag with value containing pipe[0m
+        [31m  3) double-dash flag with single-quoted value[0m
+        [31m  4) multiple flag=value arguments[0m
+        [31m  5) chained git log with format containing pipes[0m
+[0m      all shells[0m
+[0m        edge cases[0m
+        [32m  ✔[0m[90m empty strings[0m
+        [32m  ✔[0m[90m whitespace-only strings[0m
+[0m    extractPwshDoubleAmpersandChainOperators[0m
+    [32m  ✔[0m[90m simple command with &&[0m
+    [32m  ✔[0m[90m multiple && operators[0m
+    [32m  ✔[0m[90m mixed operators - && and ;[0m
+    [32m  ✔[0m[90m no && operators[0m
+    [32m  ✔[0m[90m && in string literal should not match[0m
+    [32m  ✔[0m[90m && in single quotes should not match[0m
+    [32m  ✔[0m[90m && with complex commands[0m
+    [32m  ✔[0m[90m && with parameters[0m
+    [32m  ✔[0m[90m && with pipeline inside[0m
+    [32m  ✔[0m[90m nested && in script blocks[0m
+    [32m  ✔[0m[90m && with method calls[0m
+    [32m  ✔[0m[90m && with array operations[0m
+    [32m  ✔[0m[90m && with hashtable[0m
+    [32m  ✔[0m[90m && with type casting[0m
+    [32m  ✔[0m[90m && with comparison operators[0m
+    [32m  ✔[0m[90m && with variable assignment[0m
+    [32m  ✔[0m[90m && with expandable strings[0m
+    [32m  ✔[0m[90m && with subexpressions[0m
+    [32m  ✔[0m[90m && with here-strings[0m
+    [32m  ✔[0m[90m && with splatting[0m
+[0m      complex scenarios[0m
+      [32m  ✔[0m[90m multiple && with different command types[0m
+      [32m  ✔[0m[90m && with error handling[0m
+      [32m  ✔[0m[90m && inside foreach[0m
+      [32m  ✔[0m[90m && with conditional logic[0m
+      [32m  ✔[0m[90m && with switch statement[0m
+      [32m  ✔[0m[90m && in do-while[0m
+      [32m  ✔[0m[90m && in for loop[0m
+      [32m  ✔[0m[90m && with parallel processing[0m
+[0m      edge cases[0m
+      [32m  ✔[0m[90m empty string[0m
+      [32m  ✔[0m[90m whitespace only[0m
+      [32m  ✔[0m[90m triple &&&[0m
+      [32m  ✔[0m[90m spaced && operators[0m
+      [32m  ✔[0m[90m && with unicode[0m
+      [32m  ✔[0m[90m very long command with &&[0m
+      [32m  ✔[0m[90m deeply nested with &&[0m
+      [32m  ✔[0m[90m && with escaped characters[0m
+      [32m  ✔[0m[90m && with backticks[0m
+[0m      real-world scenarios[0m
+      [32m  ✔[0m[90m git workflow[0m
+      [32m  ✔[0m[90m build and test[0m
+      [32m  ✔[0m[90m file operations[0m
+      [32m  ✔[0m[90m service management[0m
+      [32m  ✔[0m[90m registry operations[0m
+      [32m  ✔[0m[90m module import and usage[0m
+      [32m  ✔[0m[90m remote operations[0m
+      [32m  ✔[0m[90m scheduled task[0m
+[0m    getFileWrites[0m
+[0m      bash[0m
+      [32m  ✔[0m[90m simple output redirection[0m
+      [32m  ✔[0m[90m append redirection[0m
+      [32m  ✔[0m[90m multiple redirections[0m
+      [32m  ✔[0m[90m error redirection[0m
+      [32m  ✔[0m[90m combined stdout and stderr[0m
+      [32m  ✔[0m[90m here document[0m
+      [32m  ✔[0m[90m quoted filenames[0m
+      [32m  ✔[0m[90m single quoted filenames[0m
+      [32m  ✔[0m[90m variable in filename[0m
+      [32m  ✔[0m[90m command substitution in filename[0m
+      [32m  ✔[0m[90m tilde expansion in filename[0m
+      [32m  ✔[0m[90m absolute path[0m
+      [32m  ✔[0m[90m relative path[0m
+      [32m  ✔[0m[90m file descriptor redirection[0m
+      [32m  ✔[0m[90m redirection with numeric file descriptor[0m
+      [32m  ✔[0m[90m append with error redirection[0m
+[0m        complex scenarios[0m
+        [32m  ✔[0m[90m multiple commands with redirections[0m
+        [32m  ✔[0m[90m pipeline with redirection[0m
+        [32m  ✔[0m[90m redirection in subshell[0m
+        [32m  ✔[0m[90m redirection with background job[0m
+        [32m  ✔[0m[90m conditional redirection[0m
+        [32m  ✔[0m[90m loop with redirection[0m
+        [32m  ✔[0m[90m function with redirection[0m
+[0m        edge cases[0m
+        [32m  ✔[0m[90m no redirections[0m
+        [32m  ✔[0m[90m input redirection only[0m
+        [32m  ✔[0m[90m pipe without redirection[0m
+        [32m  ✔[0m[90m redirection to /dev/null[0m
+        [32m  ✔[0m[90m redirection to device[0m
+        [32m  ✔[0m[90m special characters in filename[0m
+        [32m  ✔[0m[90m unicode filename[0m
+        [32m  ✔[0m[90m very long filename[0m
+[0m      pwsh[0m
+      [32m  ✔[0m[90m simple output redirection[0m
+      [32m  ✔[0m[90m append redirection[0m
+      [32m  ✔[0m[90m multiple redirections[0m
+      [32m  ✔[0m[90m error redirection[0m
+      [32m  ✔[0m[90m warning redirection[0m
+      [32m  ✔[0m[90m verbose redirection[0m
+      [32m  ✔[0m[90m debug redirection[0m
+      [32m  ✔[0m[90m information redirection[0m
+      [32m  ✔[0m[90m all streams redirection[0m
+      [32m  ✔[0m[90m quoted filenames[0m
+      [32m  ✔[0m[90m single quoted filenames[0m
+      [32m  ✔[0m[90m variable in filename[0m
+      [32m  ✔[0m[90m subexpression in filename[0m
+      [32m  ✔[0m[90m Windows path[0m
+      [32m  ✔[0m[90m UNC path[0m
+      [32m  ✔[0m[90m relative path[0m
+[0m        complex scenarios[0m
+        [32m  ✔[0m[90m pipeline with redirection[0m
+        [32m  ✔[0m[90m multiple streams to different files[0m
+        [32m  ✔[0m[90m redirection in script block[0m
+        [32m  ✔[0m[90m conditional redirection[0m
+        [32m  ✔[0m[90m try-catch with redirection[0m
+        [32m  ✔[0m[90m foreach loop with redirection[0m
+        [32m  ✔[0m[90m switch with redirection[0m
+[0m        edge cases[0m
+        [32m  ✔[0m[90m no redirections[0m
+        [32m  ✔[0m[90m redirection to null[0m
+        [32m  ✔[0m[90m redirection to console[0m
+        [32m  ✔[0m[90m special characters in filename[0m
+        [32m  ✔[0m[90m unicode filename[0m
+        [32m  ✔[0m[90m very long filename[0m
+        [32m  ✔[0m[90m redirection operator in string[0m
+        [32m  ✔[0m[90m multiple redirection operators[0m
+[0m        real-world scenarios[0m
+        [32m  ✔[0m[90m logging script output[0m
+        [32m  ✔[0m[90m error logging[0m
+        [32m  ✔[0m[90m backup script with logging[0m
+        [32m  ✔[0m[90m system information export[0m
+        [32m  ✔[0m[90m service status report[0m
+        [32m  ✔[0m[90m registry export[0m
+        [32m  ✔[0m[90m process monitoring[0m
+
+
+[92m [0m[32m 195 passing[0m[90m (2s)[0m
+[31m  5 failing[0m
+
+[0m  1) TreeSitterCommandParser
+       extractSubCommands
+         pwsh
+           POSIX-style `--flag=value` arguments
+             double-dash flag with quoted value:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+       [
+      [31m-  "git log --format"[0m
+      [32m+  "git log --format=\"abc\""[0m
+       ]
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'git log --format'
+  -   'git log --format="abc"'
+    ]
+  
+      at t (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.js:129:9)
+[0m
+[0m  2) TreeSitterCommandParser
+       extractSubCommands
+         pwsh
+           POSIX-style `--flag=value` arguments
+             double-dash flag with value containing pipe:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+       [
+      [31m-  "git log --format"[0m
+      [32m+  "git log --format=\"a|b\""[0m
+       ]
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'git log --format'
+  -   'git log --format="a|b"'
+    ]
+  
+      at t (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.js:129:9)
+[0m
+[0m  3) TreeSitterCommandParser
+       extractSubCommands
+         pwsh
+           POSIX-style `--flag=value` arguments
+             double-dash flag with single-quoted value:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+       [
+      [31m-  "git log --format"[0m
+      [32m+  "git log --format='%h|%s'"[0m
+       ]
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'git log --format'
+  -   "git log --format='%h|%s'"
+    ]
+  
+      at t (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.js:129:9)
+[0m
+[0m  4) TreeSitterCommandParser
+       extractSubCommands
+         pwsh
+           POSIX-style `--flag=value` arguments
+             multiple flag=value arguments:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+       [
+      [31m-  "git log --format"[0m
+      [32m+  "git log --format=\"%h\" --date=short HEAD -1"[0m
+       ]
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'git log --format'
+  -   'git log --format="%h" --date=short HEAD -1'
+    ]
+  
+      at t (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.js:129:9)
+[0m
+[0m  5) TreeSitterCommandParser
+       extractSubCommands
+         pwsh
+           POSIX-style `--flag=value` arguments
+             chained git log with format containing pipes:
+
+      [31m[0m
+      [32m+ expected[0m [31m- actual[0m
+
+       [
+      [31m-  "git log --format"[0m
+      [31m-  "git log --format"[0m
+      [31m-  "0a541d056d3 -1"[0m
+      [32m+  "git log --format=\"%h|%s|%an|%ad\" --date=short dff523fc450 -1"[0m
+      [32m+  "git log --format=\"%h|%s|%an|%ad\" --date=short 0a541d056d3 -1"[0m
+       ]
+      [0m[90m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'git log --format',
+  +   'git log --format',
+  +   '0a541d056d3 -1'
+  -   'git log --format="%h|%s|%an|%ad" --date=short dff523fc450 -1',
+  -   'git log --format="%h|%s|%an|%ad" --date=short 0a541d056d3 -1'
+    ]
+  
+      at t (file:///Users/shahrzadnazifi/vscode-l2/wt-P25/out/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/treeSitterCommandParser.test.js:129:9)
+[0m
+
+
+
+[exit 1]

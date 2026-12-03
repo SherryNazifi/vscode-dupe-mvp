@@ -1,0 +1,13 @@
+commit f3fce8dd78c3a9253ba7ce87e13e33f4b93fad89
+▶ L2 P18 issue B: generated ADML must be valid XML
+  ✔ control: the rendered ADML includes the chat plugin policy strings B points at (5.242833ms)
+  ✔ BUG: en-us/VSCode.adml is well-formed XML (5.522334ms)
+✔ L2 P18 issue B: generated ADML must be valid XML (11.241458ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.414209

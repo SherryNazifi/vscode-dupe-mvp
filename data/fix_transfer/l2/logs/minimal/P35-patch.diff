@@ -1,0 +1,15 @@
+diff --git a/src/vs/workbench/contrib/customEditor/browser/customEditorInput.ts b/src/vs/workbench/contrib/customEditor/browser/customEditorInput.ts
+index 7072dfe39e2..542f1f65f48 100644
+--- a/src/vs/workbench/contrib/customEditor/browser/customEditorInput.ts
++++ b/src/vs/workbench/contrib/customEditor/browser/customEditorInput.ts
+@@ -58,10 +58,6 @@ export class CustomEditorInput extends LazilyResolvedWebviewEditorInput {
+ 			const untitledString = untitledTextModel?.textEditorModel?.getValue();
+ 			const untitledDocumentData = untitledString ? VSBuffer.fromString(untitledString) : undefined;
+ 
+-			// If we're taking over an untitled text editor, revert it so it's no longer
+-			// tracked as a dirty working copy (fixes #125293).
+-			untitledTextModel?.revert();
+-
+ 			const webview = accessor.get(IWebviewService).createWebviewOverlay({
+ 				providedViewType: init.viewType,
+ 				title: init.webviewTitle,

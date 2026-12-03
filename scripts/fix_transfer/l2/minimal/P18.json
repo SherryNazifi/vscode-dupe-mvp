@@ -1,0 +1,9 @@
+{"pair": "P18", "wt": "~/vscode-l2/wt-P18", "node": "24.15.0",
+ "pre": "d424cdb759f7b273474775b12bfaa8b5ace2d17a", "fix": "f3fce8dd78c3a9253ba7ce87e13e33f4b93fad89",
+ "exclude": "(/test/|\\.test\\.ts$|\\.spec\\.tsx?$)",
+ "install": [["scripts/fix_transfer/l2/P18/fix_own_policyConversion.test.ts", "build/lib/test/policyConversion.test.ts"],
+             ["scripts/fix_transfer/l2/P18/l2_P18_issueB.test.ts", "build/lib/test/l2_P18_issueB.test.ts"]],
+ "prep": "",
+ "a_test": "cd build && node --test lib/test/policyConversion.test.ts",
+ "b_test": "cd build && node --test lib/test/l2_P18_issueB.test.ts",
+ "a_test_source": "fix's own test file (policyConversion.test.ts at the fix commit; new E2E test 'descriptions containing angle brackets are escaped in ADML output' on synthetic policy data), fails before"}

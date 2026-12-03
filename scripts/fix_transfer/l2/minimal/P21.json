@@ -1,0 +1,9 @@
+{"pair": "P21", "wt": "~/vscode-l2/vscode", "node": "24.15.0",
+ "pre": "874c6cbab7e4c2708765312e06d8696bee49dee1", "fix": "159ddea953f15e3f3ef177e52515bb3f6279dd60",
+ "exclude": "(/test/|\\.test\\.ts$|\\.spec\\.tsx?$)",
+ "install": [["scripts/fix_transfer/l2/P21/l2_P21_issueA.test.ts", "src/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueA.test.ts"],
+             ["scripts/fix_transfer/l2/P21/l2_P21_issueB.test.ts", "src/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueB.test.ts"]],
+ "prep": "npm run transpile-client",
+ "a_test": "./scripts/test.sh --run src/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueA.test.ts",
+ "b_test": "./scripts/test.sh --run src/vs/workbench/contrib/chat/test/browser/agentSessions/l2_P21_issueB.test.ts",
+ "a_test_source": "written: sessions-filter label lookup (copied from agentSessionsFilter.ts) gives agent name, not id; fix's own tests reference enum members that do not exist before the fix"}

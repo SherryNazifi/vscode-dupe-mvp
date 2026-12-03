@@ -1,0 +1,11 @@
+commit da2fa51cee08d5feb23e1edf0d2a7629533eb84f = B's own fix (validity check)
+npm warn Unknown project config "timeout". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v4.1.9 /Users/shahrzadnazifi/vscode-l2/wt-P29/extensions/copilot
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:05:48
+   Duration  1.29s (transform 1.02s, setup 0ms, import 1.21s, tests 11ms, environment 0ms)
+

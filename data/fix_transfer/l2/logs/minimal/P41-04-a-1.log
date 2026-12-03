@@ -1,0 +1,60 @@
+$ cd extensions/copilot && npx vitest --run src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx
+npm warn Unknown project config "timeout". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.6 /Users/shahrzadnazifi/vscode-l2/vscode/extensions/copilot
+
+ ❯ src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx (2 tests | 1 failed) 5ms
+   ✓ L2 P41 issue A: F2 rename cancelled by a pop-up > control: manual invoke with quota exceeded reaches the dialog code path 1ms
+   × L2 P41 issue A: F2 rename cancelled by a pop-up > BUG A: pressing F2 (automatic trigger) must not open a pop-up that cancels the rename 3ms
+     → expected "spy" to not be called at all, but actually been called 1 times
+
+Received: 
+
+  1st spy call:
+
+    Array [
+      Object {
+        "isNoAuthUser": false,
+      },
+    ]
+
+
+Number of calls: 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx > L2 P41 issue A: F2 rename cancelled by a pop-up > BUG A: pressing F2 (automatic trigger) must not open a pop-up that cancels the rename
+AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+
+Received: 
+
+  1st spy call:
+
+    Array [
+      Object {
+        "isNoAuthUser": false,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/extension/renameSuggestions/test/node/l2_P41_issueA.spec.tsx:56:39
+     54|   await provider.provideNewSymbolNames(doc, range, NewSymbolNameTrigge…
+     55|   expect(makeChatRequest).toHaveBeenCalledTimes(1);           // the r…
+     56|   expect(showQuotaExceededDialog).not.toHaveBeenCalled();     // ...bu…
+       |                                       ^
+     57|  });
+     58| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  11:58:16
+   Duration  895ms (transform 500ms, setup 0ms, collect 712ms, tests 5ms, environment 0ms, prepare 38ms)
+
+
+[exit 1]
