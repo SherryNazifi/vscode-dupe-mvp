@@ -4,26 +4,24 @@ You are reviewing 49 issue pairs from microsoft/vscode. For each pair, issue A h
 merged fix. Decide whether that fix, applied as-is, would make issue B's reported problem go
 away. Some pairs are true duplicates and some are not; you are not told which, or how many.
 
-## Read only these files
-- `data/fix_transfer/review-fix-transfer-blind.jsonl` (the sheet; one row per pair)
-- `data/fix_transfer/review-fix-transfer-blind.md` (the same content, easier to read)
+## Work only in this folder
+This folder holds everything you need:
+- `review-fix-transfer-blind.jsonl` (the sheet; one row per pair)
+- `review-fix-transfer-blind.md` (the same content, easier to read)
+- this file
 
-## Do not open, read, grep, or run
-- the answer key: it is not in this repository; do not look for it anywhere
-- `data/fix_transfer/review-fix-transfer.jsonl` and `.md`, `fix-transfer-sample.*`,
-  `hard-negative-sample.*`, `canonical-fixes*`, `issue-fixes.jsonl`
-- anything in `data/ground_truth/`, `data/reviews/`, `data/judge_runs/`, `data/analysis/`,
-  `data/retrieval/`, `data/processed/buckets*`, `data/processed/reverse_map*`
-- any script in `scripts/` (they reveal or recompute the answers)
-- GitHub or any web page, including searching for these issue titles (issue pages show
+## Do not
+- read, list, or search any file outside this folder
+- look for an answer key (it exists elsewhere; do not search for it)
+- open GitHub or any web page, or search for these issue titles (issue pages show
   duplicate links)
-- `PROGRESS.md`, `docs/`, git history
+- edit the sheet
 
-Do not read files outside this repository. If you see any of this by accident, stop and say so in your report.
+If you see answer information by accident, stop and say so in your report.
 
 ## What to record
-Do not edit the sheet. Write one row per pair to `data/fix_transfer/fix-transfer-blind-verdicts.jsonl` (create it), in the
-sheet's order, with exactly these fields:
+Write one row per pair to `fix-transfer-blind-verdicts.jsonl` in this folder (create it), in the sheet's
+order, with exactly these fields:
 
 | Field | Values |
 |---|---|
