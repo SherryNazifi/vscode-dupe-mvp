@@ -57,7 +57,9 @@ FILES = {
                    "issue-fixes.jsonl", "hard-negative-sample.jsonl", "hard-negative-sample.md",
                    "review-fix-transfer-blind.jsonl", "review-fix-transfer-blind.md",
                    "BLIND-REVIEW-INSTRUCTIONS.md",
-                   "fix-transfer-blind-verdicts.jsonl", "blind-review-results.md"],
+                   "fix-transfer-blind-verdicts.jsonl", "blind-review-results.md",
+                   "judge-text-only-blind-pairs.jsonl", "judge-with-fix-blind-pairs.jsonl",
+                   "judge-baseline-results.md"],
     ARCHIVE: ["review.jsonl", "candidates_armA_top20.jsonl"],
 }
 

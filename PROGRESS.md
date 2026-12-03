@@ -2,16 +2,9 @@
 
 Last updated: 2026-12-03
 
-## Latest: repository reorganized (uncommitted)
-- `data/` split into `raw/`, `processed/`, `ground_truth/`, `retrieval/`, `judge_runs/`,
-  `reviews/`, `analysis/`, `fix_transfer/`, `archive/`. Layout in README "Repository layout".
-- New `scripts/paths.py`: every script opens data via `data_path("<file name>")`.
-  Moving a file = `git mv` + one line in `paths.py`.
-- Scripts: fix-transfer scripts → `scripts/fix_transfer/`; `scripts/debug/` → `scripts/archive/debug/`.
-- `scripts/pipeline/`: path-only edits (header +2 lines, filenames wrapped in `data_path`).
-- Verified: 14 read-only scripts run old vs new layout; all 19 written outputs byte-identical;
-  stdout differs only in printed paths. All 65 data files unchanged in content.
-- Backup of pre-move `data/`: session scratchpad `data-backup/`.
+## Repository layout (commit 52b1ce3)
+- `data/` split into subfolders (README "Repository layout"); scripts open data only via
+  `data_path()` in `scripts/paths.py`. Outputs verified byte-identical before/after the move.
 
 ## Fix-transfer feasibility test
 - Canonical fixes: 66/264 canonicals have one (25.0%, Wilson 20.2–30.6); 56 PR closer,
@@ -30,6 +23,24 @@ Last updated: 2026-12-03
   (#10: different leak site). Usable (keep*) 20/25 = 80% (Wilson 61–91%).
   Pairs 1–2 are double-submissions. All 4 "filed after fix" flags checked: versions predate fix.
 - Next: replace #10 (and possibly #7, #17, #20); write failing tests for the 7 `keep` pairs first.
+
+## Blind fix-transfer set (2026-12-03; scripts and outputs in `scripts/fix_transfer/`, `data/fix_transfer/`)
+- 24 duplicates + 25 hard non-duplicates (3 human-verified, 22 unverified), 49 shuffled pairs;
+  similarity matched (median 0.704 vs 0.702). Sheet has no dates, numbers or labels.
+- Key: `~/Documents/vscode-dupe-key/fix-transfer-blind-key.jsonl` (not in repo; gitignored name).
+- Blind review (fresh Claude session, not human) → `blind-review-results.md`.
+  Transfers: dup 17/21 evaluable = 81% (60–92%) vs non-dup 4/24 = 17% (7–36%), Fisher p < 0.0001;
+  in shared sim range 0.55–0.77: 10/13 vs 2/16, p = 0.0007. Cannot evaluate: dup 3, non-dup 1.
+- All 4 non-dup "transfers" unverified: P18, P20 (same bug → likely unlabeled dups), P05, P21
+  (different bug, co-fixed). Copy/paste pair P37: does not transfer.
+- No sign verdicts follow the version cue or timing. Agreement with non-blind review on
+  dups 22/24 (McNemar p = 0.50). Key timing: B after fix 4/24 dup vs 13/25 non-dup (p = 0.016).
+- Judge baseline (98 gpt-5.4-mini calls): Arm A text only, Arm B + fix diff (150 lines);
+  `judge_blind_pairs_text_only.py` / `_with_fix.py`, scored by `score_judge_baseline.py` →
+  `judge-baseline-results.md`. Gate 0.90: A correct 32/46 vs B 35/46, McNemar p = 0.51
+  (all 49: 32 vs 38, p = 0.15) — no significant difference. AUC A 0.85, B 0.84: the diff
+  raises scores (non-dup median 0.24 → 0.79) rather than separating better. B ≈ review (38 vs 37).
+- Next: human check of P18, P20; failing tests for "transfers" duplicate pairs.
 
 ## Duplicate-detection results (commit 3c7f381)
 - Labeled duplicate base rate, Nov 2025 – Oct 2026: 2,366 / 43,840 = 5.4% (5.2–5.6%). Lower bound.
