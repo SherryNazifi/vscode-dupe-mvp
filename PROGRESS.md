@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-23
+Last updated: 2026-12-03
 
 ## Latest: repository reorganized (uncommitted)
 - `data/` split into `raw/`, `processed/`, `ground_truth/`, `retrieval/`, `judge_runs/`,
@@ -20,8 +20,16 @@ Last updated: 2026-11-23
 - Sample: 25 pairs, one per canonical, fix in microsoft/vscode, `bug` canonical, fix <= 300 lines,
   top by embedding similarity (0.999–0.548). 7 canonicals in `MANUAL_EXCLUDE` with reasons
   (3 installer-only fixes swapped out). Model-assisted, not a human verdict.
-- Review sheet `data/fix_transfer/review-fix-transfer.jsonl`: 25 rows, all checks blank.
-- Next: human review of all 25, then write failing tests for the kept pairs.
+- Review sheet `data/fix_transfer/review-fix-transfer.jsonl` now filled by Claude (2026-12-03,
+  at user's request): `human_verdict`/`human_notes` renamed to `verdict`/`notes`; all check_*
+  filled. **All verdicts are model judgments, not human labels**; every row carries
+  `"reviewer": "claude-model"` and the .md opens with the same statement.
+  Generator script + .md header renamed to match.
+  CLAUDE.md has a temporary exception for this file; remove it when the user says so.
+- Verdicts: keep 7, keep_hard_to_test 13, partial 1 (#8), unclear 3 (#7, #17, #20), swap 1
+  (#10: different leak site). Usable (keep*) 20/25 = 80% (Wilson 61–91%).
+  Pairs 1–2 are double-submissions. All 4 "filed after fix" flags checked: versions predate fix.
+- Next: replace #10 (and possibly #7, #17, #20); write failing tests for the 7 `keep` pairs first.
 
 ## Duplicate-detection results (commit 3c7f381)
 - Labeled duplicate base rate, Nov 2025 – Oct 2026: 2,366 / 43,840 = 5.4% (5.2–5.6%). Lower bound.

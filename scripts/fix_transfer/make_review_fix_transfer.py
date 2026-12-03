@@ -8,15 +8,15 @@ diff), then the CANONICAL, so the canonical's wording does not shape how the
 duplicate is read. Embedding similarity is deliberately left out; it chose the
 sample and should not influence the verdict. No model notes are included.
 
-All check_* fields, `human_verdict` and `human_notes` are left blank.
+All check_* fields, `verdict` and `notes` are left blank.
 
   check_same_bug                  yes | no | unclear   duplicate is the same bug as the canonical
   check_fix_addresses_canonical   yes | no | unclear   fix plausibly explains the canonical's bug
   check_fix_addresses_duplicate   yes | partial | no | unclear   duplicate's symptom traces to the changed lines
   check_testable                  yes | hard | no      unit-testable code, small reproducible input
   check_timing                    ok | warning         warning: duplicate reports a version that already has the fix
-  human_verdict                   keep | keep_hard_to_test | partial | swap | unclear
-  human_notes                     one-line reason
+  verdict                         keep | keep_hard_to_test | partial | swap | unclear
+  notes                           one-line reason
 
 Inputs: data/fix_transfer/fix-transfer-sample.jsonl, data/fix_transfer/canonical-fixes.jsonl,
         data/processed/norm-pile{1,2}.jsonl, data/raw/pile{1,2}.jsonl.
@@ -40,7 +40,7 @@ OUT_JSONL = data_path("review-fix-transfer.jsonl")
 OUT_MD = data_path("review-fix-transfer.md")
 URL = "https://github.com/microsoft/vscode/issues/{}"
 BLANK = ["check_same_bug", "check_fix_addresses_canonical", "check_fix_addresses_duplicate",
-         "check_testable", "check_timing", "human_verdict", "human_notes"]
+         "check_testable", "check_timing", "verdict", "notes"]
 
 
 def jl(path):
@@ -121,8 +121,8 @@ def main():
          "| `check_fix_addresses_duplicate` | yes / partial / no / unclear |",
          "| `check_testable` | yes / hard / no |",
          "| `check_timing` | ok / warning |",
-         "| `human_verdict` | keep / keep_hard_to_test / partial / swap / unclear |",
-         "| `human_notes` | one-line reason |", ""]
+         "| `verdict` | keep / keep_hard_to_test / partial / swap / unclear |",
+         "| `notes` | one-line reason |", ""]
     for r in rows:
         L += ["---", "", f"## {r['rank']}. #{r['issue']} → #{r['canonical']}", "",
               f"### Duplicate [#{r['issue']}]({r['issue_url']}), filed {r['issue_created'][:10]}", "",
