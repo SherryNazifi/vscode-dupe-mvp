@@ -1,0 +1,267 @@
+"""Score the blind fix-transfer review against the answer key. No API calls.
+
+Inputs (outside the repo on purpose):
+  --verdicts  ~/Downloads/blind-review/fix-transfer-blind-verdicts.jsonl
+  --key       ~/Documents/vscode-dupe-key/fix-transfer-blind-key.jsonl
+  --sheet     ~/Downloads/blind-review/review-fix-transfer-blind.jsonl  (checked == repo copy)
+In the repo: review-fix-transfer.jsonl (the earlier non-blind review, for agreement).
+Output: data/fix_transfer/blind-review-results.md
+
+Definitions
+  transfers        verdict == "transfers"
+  cannot evaluate  verdict == "unclear"
+  Main rate: transfers / evaluable (evaluable = n - unclear); partial counts as not
+  transferring. The same rate over all pairs is reported as a sensitivity check.
+Tests: Fisher's exact (two independent groups); exact McNemar for the paired agreement
+check (binomial test on the discordant pairs). Intervals: Wilson 95%.
+Version cue: highest VS Code minor version "1.1NN" mentioned anywhere in the pair's
+sheet text; the cue "says duplicate" when it is below 1.118 (the threshold used in the
+leak audit, fixed before scoring).
+"""
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from collections import Counter
+
+from scipy.stats import binomtest, fisher_exact
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from paths import data_path, rel  # noqa: E402
+
+SHARED = (0.55, 0.77)
+VERSION_CUT = 118
+OUT = data_path("blind-review-results.md")
+
+
+def jl(path):
+    return [json.loads(l) for l in open(os.path.expanduser(path)) if l.strip()]
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return float("nan"), float("nan")
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def fmt(k, n):
+    if n == 0:
+        return "0/0"
+    lo, hi = wilson(k, n)
+    return f"{k}/{n} = {100*k/n:.0f}% ({100*lo:.0f}–{100*hi:.0f}%)"
+
+
+def fisher(k1, n1, k2, n2):
+    if n1 == 0 or n2 == 0:
+        return float("nan")
+    return fisher_exact([[k1, n1 - k1], [k2, n2 - k2]])[1]
+
+
+def pfmt(p):
+    return "n/a" if p != p else ("< 0.0001" if p < 1e-4 else f"{p:.4f}" if p < 0.01 else f"{p:.3f}")
+
+
+def compare(rows, title):
+    """Transfers rate per group (evaluable denominator, plus all-pairs sensitivity)."""
+    L = [f"### {title}", "",
+         "| Group | n | cannot evaluate | partial | transfers / evaluable | transfers / all pairs |",
+         "|---|---:|---:|---:|---|---|"]
+    stats = {}
+    for g in ("duplicate", "non_duplicate"):
+        G = [r for r in rows if r["group"] == g]
+        unc = sum(r["verdict"] == "unclear" for r in G)
+        tr = sum(r["verdict"] == "transfers" for r in G)
+        part = sum(r["verdict"] == "partial" for r in G)
+        ev = len(G) - unc
+        stats[g] = (tr, ev, len(G))
+        L.append(f"| {g} | {len(G)} | {unc} | {part} | {fmt(tr, ev)} | {fmt(tr, len(G))} |")
+    (t1, e1, a1), (t2, e2, a2) = stats["duplicate"], stats["non_duplicate"]
+    diff = (t1 / e1 - t2 / e2) * 100 if e1 and e2 else float("nan")
+    L += ["", f"Gap (evaluable): {diff:.0f} percentage points. "
+          f"Fisher's exact p = {pfmt(fisher(t1, e1, t2, e2))} (evaluable); "
+          f"p = {pfmt(fisher(t1, a1, t2, a2))} (all pairs, unclear counted as not transferring).", ""]
+    return L, stats
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verdicts", default="~/Downloads/blind-review/fix-transfer-blind-verdicts.jsonl")
+    ap.add_argument("--key", default="~/Documents/vscode-dupe-key/fix-transfer-blind-key.jsonl")
+    ap.add_argument("--sheet", default="~/Downloads/blind-review/review-fix-transfer-blind.jsonl")
+    a = ap.parse_args()
+
+    V = {r["pair_id"]: r for r in jl(a.verdicts)}
+    K = {r["pair_id"]: r for r in jl(a.key)}
+    S = {r["pair_id"]: r for r in jl(a.sheet)}
+    repo_sheet = {r["pair_id"]: r for r in jl(data_path("review-fix-transfer-blind.jsonl"))}
+    assert set(V) == set(K) == set(S), "pair ids differ between verdicts, key and sheet"
+    sheet_intact = S == repo_sheet
+    sheet_blank = all(r[f] == "" for r in S.values() for f in
+                      ("check_same_bug", "check_fix_addresses_a", "check_fix_addresses_b",
+                       "check_testable", "check_timing", "human_verdict", "human_notes"))
+
+    rows = []
+    for p in sorted(K):
+        k, v, s = K[p], V[p], S[p]
+        text = s["issue_a_doc"] + s["issue_b_doc"] + json.dumps(s["fixes"])
+        vers = [int(x) for x in re.findall(r"\b1\.(1\d\d)\b", text)]
+        rows.append({**k, **{f: v.get(f) for f in ("verdict", "check_same_bug", "check_fix_addresses_b",
+                                                   "check_timing", "notes")},
+                     "max_version": max(vers) if vers else None,
+                     "a_title": s["issue_a_title"], "b_title": s["issue_b_title"]})
+
+    L = ["# Blind fix-transfer review: results", "",
+         f"Generated by `scripts/fix_transfer/score_blind_review.py`. No API calls. "
+         f"Reviewer: a fresh Claude Code session (`reviewer` = "
+         f"{', '.join(sorted({str(v.get('reviewer')) for v in V.values()}))}), not a human.", "",
+         f"Pairs: {len(rows)} ({sum(r['is_duplicate'] for r in rows)} duplicate, "
+         f"{sum(not r['is_duplicate'] for r in rows)} non-duplicate). "
+         f"Sheet in the review folder identical to the repo copy: {'yes' if sheet_intact else '**NO**'}; "
+         f"sheet still blank: {'yes' if sheet_blank else '**NO**'}.", "",
+         "## What each outcome would mean (stated before the results)", "",
+         "- **Big gap** (duplicates transfer far more often, Fisher p < 0.05): a reviewer who cannot "
+         "see the labels still finds that a canonical's fix covers its duplicate and not a "
+         "look-alike. Fix transfer tracks real duplicate status, so it can serve as a "
+         "behavioural check on duplicate labels.",
+         "- **Small gap** (in the expected direction, intervals overlapping, p > 0.05): with 24 and "
+         "25 pairs the study cannot tell a modest effect from noise. That is \"not shown\", "
+         "not \"no effect\".",
+         "- **No gap or reversed**: either fix transfer does not separate duplicates from hard "
+         "non-duplicates, or the hard non-duplicates are themselves largely duplicates "
+         "(22 of 25 are unverified). Section 3 is where that would show.",
+         "- In every case, non-duplicates judged \"transfers\" are either reviewer errors or "
+         "unlabelled duplicates; the key cannot tell those apart.", ""]
+
+    # 1. main
+    L += ["## 1. Main result", ""]
+    main_L, main_stats = compare(rows, "All pairs")
+    L += main_L
+    L += ["Full verdict counts:", "", "| Group | transfers | partial | does_not_transfer | unclear |",
+          "|---|---:|---:|---:|---:|"]
+    for g in ("duplicate", "non_duplicate"):
+        c = Counter(r["verdict"] for r in rows if r["group"] == g)
+        L.append(f"| {g} | {c['transfers']} | {c['partial']} | {c['does_not_transfer']} | {c['unclear']} |")
+    L.append("")
+
+    # 2. shared range
+    L += ["## 2. Shared similarity range only", ""]
+    shared = [r for r in rows if SHARED[0] <= r["similarity"] <= SHARED[1]]
+    L += compare(shared, f"Similarity {SHARED[0]}–{SHARED[1]}")[0]
+
+    # 3. non-duplicates judged transfers or same bug
+    flagged = [r for r in rows if r["group"] == "non_duplicate"
+               and (r["verdict"] == "transfers" or r["check_same_bug"] == "yes")]
+    L += [f"## 3. Non-duplicates judged \"transfers\" or \"same bug\" ({len(flagged)})", "",
+          "Unverified = only *unlabelled* as a duplicate (sources 4/5), so a possible missed duplicate.", "",
+          "| Pair | A / B | Source | Verified | Sim | Verdict | Same bug | Note | A title | B title |",
+          "|---|---|---|---|---:|---|---|---|---|---|"]
+    t = lambda x: (x or "").replace("|", "\\|")[:60]
+    for r in flagged:
+        tag = []
+        if r["pair_id"] == "P05":
+            tag.append("fix's code comment cites B")
+        if {r["issue_a"], r["issue_b"]} == {321387, 323467}:
+            tag.append("\"Copy/paste files broken\" pair")
+        L.append(f"| {r['pair_id']} | #{r['issue_a']} / #{r['issue_b']} | {r['source']} | "
+                 f"{'no (possible unlabelled duplicate)' if r['verified'] == 'unverified' else r['verified']} | "
+                 f"{r['similarity']:.3f} | {r['verdict']} | {r['check_same_bug']} | {'; '.join(tag)} | "
+                 f"{t(r['a_title'])} | {t(r['b_title'])} |")
+    for pid, label in (("P05", "P05"),):
+        if pid not in {r["pair_id"] for r in flagged}:
+            r = next(x for x in rows if x["pair_id"] == pid)
+            L.append(f"\n{label} was not flagged: verdict {r['verdict']}, same bug {r['check_same_bug']}.")
+    cp = [r for r in rows if {r["issue_a"], r["issue_b"]} == {321387, 323467}]
+    if cp and cp[0] not in flagged:
+        L.append(f"\nThe \"Copy/paste files broken\" pair ({cp[0]['pair_id']}) was not flagged: "
+                 f"verdict {cp[0]['verdict']}, same bug {cp[0]['check_same_bug']}.")
+    L.append("")
+    ver = sum(r["verified"] == "unverified" for r in flagged)
+    L += [f"Of these {len(flagged)}, {ver} are unverified and {len(flagged) - ver} human-verified.", ""]
+
+    # 4. cue check
+    L += ["## 4. Do verdicts follow the cues?", "",
+          f"### VS Code version cue (highest 1.1NN in the text; cue says \"duplicate\" below 1.{VERSION_CUT})", ""]
+    vr = [r for r in rows if r["max_version"] is not None]
+    L += [f"Pairs mentioning a version: {len(vr)} of {len(rows)}.", "",
+          "| Group | cue says duplicate | → transfers | cue says non-duplicate | → transfers |",
+          "|---|---:|---:|---:|---:|"]
+    for g in ("duplicate", "non_duplicate"):
+        G = [r for r in vr if r["group"] == g]
+        cd = [r for r in G if r["max_version"] < VERSION_CUT]
+        cn = [r for r in G if r["max_version"] >= VERSION_CUT]
+        L.append(f"| {g} | {len(cd)} | {sum(r['verdict'] == 'transfers' for r in cd)} | "
+                 f"{len(cn)} | {sum(r['verdict'] == 'transfers' for r in cn)} |")
+    cd = [r for r in vr if r["max_version"] < VERSION_CUT]
+    cn = [r for r in vr if r["max_version"] >= VERSION_CUT]
+    k1, k2 = sum(r["verdict"] == "transfers" for r in cd), sum(r["verdict"] == "transfers" for r in cn)
+    L += ["", f"All groups pooled: transfers when cue says duplicate {fmt(k1, len(cd))}; "
+          f"when cue says non-duplicate {fmt(k2, len(cn))}; Fisher p = {pfmt(fisher(k1, len(cd), k2, len(cn)))}. "
+          "Pooled numbers mix the cue with the true group, so read the within-group rows: "
+          "a cue effect would show as different transfer rates inside one group.", ""]
+    L += ["### \"Filed after fix\" timing (from the key; not shown on the sheet)", "",
+          "| Group | B filed after fix | → transfers | B filed before fix | → transfers |",
+          "|---|---:|---:|---:|---:|"]
+    for g in ("duplicate", "non_duplicate"):
+        G = [r for r in rows if r["group"] == g]
+        af = [r for r in G if r["issue_b_filed_after_fix_merged"]]
+        bf = [r for r in G if not r["issue_b_filed_after_fix_merged"]]
+        L.append(f"| {g} | {len(af)} | {sum(r['verdict'] == 'transfers' for r in af)} | "
+                 f"{len(bf)} | {sum(r['verdict'] == 'transfers' for r in bf)} |")
+    L += ["", f"`check_timing` values given by the reviewer: "
+          f"{dict(Counter(r['check_timing'] for r in rows))}. With no dates on the sheet it could only use "
+          "version numbers in the text.", ""]
+
+    # 5. agreement with the earlier non-blind review on the duplicates
+    nb = {r["rank"]: r for r in jl(data_path("review-fix-transfer.jsonl"))}
+    dups = [r for r in rows if r["group"] == "duplicate"]
+    L += ["## 5. Agreement with the earlier non-blind review (24 duplicate pairs)", "",
+          "Non-blind \"transfers\" = `check_fix_addresses_duplicate` == yes in "
+          "`review-fix-transfer.jsonl` (Claude, saw the labels). Blind \"transfers\" = verdict == transfers.", "",
+          "| | blind transfers | blind not transfers |", "|---|---:|---:|"]
+    tab = Counter((nb[r["original_rank"]]["check_fix_addresses_duplicate"] == "yes", r["verdict"] == "transfers")
+                  for r in dups)
+    L += [f"| non-blind transfers | {tab[(True, True)]} | {tab[(True, False)]} |",
+          f"| non-blind not transfers | {tab[(False, True)]} | {tab[(False, False)]} |", ""]
+    agree = tab[(True, True)] + tab[(False, False)]
+    b, c = tab[(True, False)], tab[(False, True)]
+    mc = binomtest(b, b + c, 0.5).pvalue if b + c else float("nan")
+    L += [f"Agreement: {fmt(agree, len(dups))}. Discordant: {b} non-blind-only, {c} blind-only; "
+          f"exact McNemar p = {pfmt(mc)}.", "", "Disagreements:", ""]
+    for r in dups:
+        n = nb[r["original_rank"]]
+        if (n["check_fix_addresses_duplicate"] == "yes") != (r["verdict"] == "transfers"):
+            L.append(f"- {r['pair_id']} (old rank {r['original_rank']}): non-blind "
+                     f"`{n['check_fix_addresses_duplicate']}`/{n['verdict']}; blind {r['verdict']} — "
+                     f"{t(r['notes'])}")
+    L.append("")
+
+    # 6. timing signal alone
+    L += ["## 6. Timing signal in the key (\"B filed after A's fix merged\")", "",
+          "| Group | rate |", "|---|---|"]
+    tt = {}
+    for g in ("duplicate", "non_duplicate"):
+        G = [r for r in rows if r["group"] == g]
+        k = sum(r["issue_b_filed_after_fix_merged"] for r in G)
+        tt[g] = (k, len(G))
+        L.append(f"| {g} | {fmt(k, len(G))} |")
+    L += ["", f"Fisher's exact p = {pfmt(fisher(*tt['duplicate'], *tt['non_duplicate']))}. "
+          "This is a property of how the pairs were built (a duplicate is usually reported while "
+          "the bug is live; a look-alike neighbour can come any time), not of the review.", ""]
+
+    L += ["## Caveats", "",
+          "- The reviewer is a model, not a human. The non-blind comparison is model vs model.",
+          "- 22 of 25 non-duplicates are unverified; a \"transfers\" there may be a correct call on "
+          "an unlabelled duplicate.",
+          "- n = 24 and 25: intervals are wide; differences inside them are noise.", ""]
+    open(OUT, "w").write("\n".join(L))
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

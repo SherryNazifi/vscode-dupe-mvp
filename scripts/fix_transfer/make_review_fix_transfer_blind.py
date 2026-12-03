@@ -23,7 +23,7 @@ Blinding:
 
 Outputs: data/fix_transfer/review-fix-transfer-blind.jsonl   (blank; every check and human_verdict empty)
          data/fix_transfer/review-fix-transfer-blind.md      (read-only rendering)
-         ~/Downloads/fix-transfer-blind-key.jsonl            (answers + timing; outside the repo, never shown)
+         ~/Documents/vscode-dupe-key/fix-transfer-blind-key.jsonl  (answers + timing; outside the repo, never shown)
          data/fix_transfer/BLIND-REVIEW-INSTRUCTIONS.md      (for the fresh reviewing session)
          ~/Downloads/blind-review/                           (copies of sheet .jsonl/.md + instructions only;
                                                               the reviewer writes its verdicts there)
@@ -49,7 +49,7 @@ SEED = 20261203
 DROP_DUP_RANK = 1
 OUT_JSONL = data_path("review-fix-transfer-blind.jsonl")
 OUT_MD = data_path("review-fix-transfer-blind.md")
-KEY = os.path.expanduser("~/Downloads/fix-transfer-blind-key.jsonl")  # outside the repo on purpose
+KEY = os.path.expanduser("~/Documents/vscode-dupe-key/fix-transfer-blind-key.jsonl")  # outside the repo and the review folder on purpose
 INSTR = data_path("BLIND-REVIEW-INSTRUCTIONS.md")
 REVIEW_DIR = os.path.expanduser("~/Downloads/blind-review")  # what the reviewing session sees
 VERDICTS = data_path("fix-transfer-blind-verdicts.jsonl")
