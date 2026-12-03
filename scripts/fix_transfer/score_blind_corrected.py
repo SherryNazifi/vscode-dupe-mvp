@@ -1,0 +1,177 @@
+"""Raw vs label-corrected scores for the blind fix-transfer review and both judge arms.
+
+No API calls. Corrections: rows of data/ground_truth/label_corrections.jsonl with
+eval_set == "fix_transfer_blind" and effect == "control_is_duplicate" move that pair
+from the non-duplicate group to the duplicate group. Raw = the answer key as built.
+
+Appends a section to blind-review-results.md and judge-baseline-results.md. The raw
+sections above it are left alone. Re-running replaces only the appended section
+(everything from MARK to the end), so it is idempotent. The base scorers
+(score_blind_review.py, score_judge_baseline.py) rewrite their whole file, so re-run
+this one after them.
+
+Decision rules are the base scorers': review "transfers" = verdict == transfers,
+cannot evaluate = unclear; judge "same bug" = score >= 0.90 (sensitivity 0.50) and not
+insufficient_information. Wilson 95% intervals; Fisher's exact for dup vs non-dup;
+exact McNemar for Arm A vs Arm B.
+"""
+import argparse
+import json
+import os
+import sys
+
+from scipy.stats import mannwhitneyu
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from paths import data_path  # noqa: E402
+from score_judge_baseline import GATE, LOOSE, fisher, jl, mcnemar, pfmt  # noqa: E402
+from score_judge_baseline import fmt as _fmt  # noqa: E402
+
+
+def fmt(k, n):
+    return _fmt(k, n).replace("(-0–", "(0–")  # Wilson lower bound rounds to -0 at k = 0
+
+MARK = "<!-- label-corrected section: score_blind_corrected.py -->"
+SHARED = (0.55, 0.77)
+
+
+def append_section(path, lines):
+    text = open(path).read()
+    if MARK in text:
+        text = text[:text.index(MARK)].rstrip("\n") + "\n"
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(text.rstrip("\n") + "\n\n" + MARK + "\n" + "\n".join(lines) + "\n")
+    os.replace(tmp, path)
+
+
+def group_rates(rows, pos, na, dupkey):
+    """{group: (k, evaluable, all)} for dup / non-dup under the given label column."""
+    out = {}
+    for g in (True, False):
+        G = [r for r in rows if r[dupkey] == g]
+        u = sum(r[na] for r in G)
+        out[g] = (sum(r[pos] for r in G), len(G) - u, len(G))
+    return out
+
+
+def raw_vs_corrected(rows, pos, na, label):
+    """Table: one line per (labels, group), plus Fisher p rows."""
+    L = [f"| Labels | Group | n | cannot evaluate | {label} / evaluable | {label} / all pairs |",
+         "|---|---|---:|---:|---|---|"]
+    ps = []
+    for lab, key in (("raw", "dup_raw"), ("corrected", "dup_cor")):
+        st = group_rates(rows, pos, na, key)
+        for g, name in ((True, "duplicate"), (False, "non_duplicate")):
+            k, e, n = st[g]
+            L.append(f"| {lab} | {name} | {n} | {n - e} | {fmt(k, e)} | {fmt(k, n)} |")
+        (k1, e1, n1), (k2, e2, n2) = st[True], st[False]
+        ps.append(f"{lab}: Fisher p = {pfmt(fisher(k1, e1, k2, e2))} (evaluable), "
+                  f"{pfmt(fisher(k1, n1, k2, n2))} (all pairs)")
+    return L + ["", "; ".join(ps) + ".", ""]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verdicts", default="~/Downloads/blind-review/fix-transfer-blind-verdicts.jsonl")
+    ap.add_argument("--key", default="~/Documents/vscode-dupe-key/fix-transfer-blind-key.jsonl")
+    ap.add_argument("--arm-a", default=data_path("judge-text-only-blind-pairs.jsonl"))
+    ap.add_argument("--arm-b", default=data_path("judge-with-fix-blind-pairs.jsonl"))
+    a = ap.parse_args()
+
+    K = {r["pair_id"]: r for r in jl(a.key)}
+    V = {r["pair_id"]: r for r in jl(a.verdicts)}
+    arms = {"A": {r["pair_id"]: r for r in jl(a.arm_a)}, "B": {r["pair_id"]: r for r in jl(a.arm_b)}}
+    C = [r for r in jl(data_path("label_corrections.jsonl")) if r["eval_set"] == "fix_transfer_blind"]
+    flip = {}
+    for c in C:
+        k = K[c["pair_id"]]
+        assert (k["issue_a"], k["issue_b"]) == (c["issue_a"], c["issue_b"]), c["pair_id"]
+        assert c["effect"] == "control_is_duplicate" and not k["is_duplicate"], c["pair_id"]
+        flip[c["pair_id"]] = c
+    if not flip:
+        sys.exit("no fix_transfer_blind corrections found")
+
+    rows = []
+    for p in sorted(K):
+        r = {"pair_id": p, "sim": K[p]["similarity"], "dup_raw": K[p]["is_duplicate"],
+             "dup_cor": K[p]["is_duplicate"] or p in flip,
+             "rev_pos": V[p]["verdict"] == "transfers", "rev_na": V[p]["verdict"] == "unclear"}
+        for n, J in arms.items():
+            s = J[p]["same_bug_score"]
+            na = J[p]["insufficient_information"] or s is None
+            r.update({f"{n}_score": s, f"{n}_na": na,
+                      f"{n}_pos": (not na) and s >= GATE, f"{n}_pos_loose": (not na) and s >= LOOSE})
+        rows.append(r)
+
+    ids = ", ".join(f"{p} (#{c['issue_a']} / #{c['issue_b']})" for p, c in sorted(flip.items()))
+    head = ["## Label-corrected results (appended; raw results above are unchanged)", "",
+            f"Generated by `scripts/fix_transfer/score_blind_corrected.py`. No API calls. "
+            f"Corrections: {len(flip)} rows in `data/ground_truth/label_corrections.jsonl` "
+            f"(`eval_set` = `fix_transfer_blind`): {ids}. A human (Sherry) checked each by hand "
+            "and judged it a real duplicate never labelled on GitHub. Corrected = these pairs "
+            "move from the non-duplicate group to the duplicate group "
+            f"(duplicates {sum(r['dup_raw'] for r in rows)} → {sum(r['dup_cor'] for r in rows)}, "
+            f"non-duplicates {sum(not r['dup_raw'] for r in rows)} → {sum(not r['dup_cor'] for r in rows)}).", "",
+            "**Selection bias.** The checked pairs came from the non-duplicates the blind review "
+            "called \"transfers\" (its apparent false positives). Duplicates judged not "
+            "transferring and non-duplicates judged not transferring were not re-checked. The corrections can therefore only move numbers in the review's favour, so "
+            "the corrected review gap is an upper bound. They were not chosen from the judge arms' "
+            "errors, but the arms' errors overlap with the review's.", ""]
+
+    # --- blind review file
+    L = head + ["### Blind review: all pairs", ""]
+    L += raw_vs_corrected(rows, "rev_pos", "rev_na", "transfers")
+    sh = [r for r in rows if SHARED[0] <= r["sim"] <= SHARED[1]]
+    L += [f"### Blind review: shared similarity range {SHARED[0]}–{SHARED[1]} "
+          f"(both corrected pairs fall inside it)", ""]
+    L += raw_vs_corrected(sh, "rev_pos", "rev_na", "transfers")
+    append_section(data_path("blind-review-results.md"), L)
+
+    # --- judge file
+    L = head[:]
+    for thr, sfx in ((GATE, "pos"), (LOOSE, "pos_loose")):
+        for n, name in (("A", "Arm A (text only)"), ("B", "Arm B (text + fix diff)")):
+            L += [f"### {name}, same bug at score >= {thr}", ""]
+            L += raw_vs_corrected(rows, f"{n}_{sfx}", f"{n}_na", "same bug")
+    L += ["### Blind review (reference)", ""] + raw_vs_corrected(rows, "rev_pos", "rev_na", "transfers")
+
+    L += ["### Scores, threshold-free (AUC, duplicate vs non-duplicate)", "",
+          "| Arm | AUC raw | AUC corrected |", "|---|---:|---:|"]
+    for n in arms:
+        auc = []
+        for key in ("dup_raw", "dup_cor"):
+            d = [r[f"{n}_score"] for r in rows if r[key] and r[f"{n}_score"] is not None]
+            o = [r[f"{n}_score"] for r in rows if not r[key] and r[f"{n}_score"] is not None]
+            auc.append(mannwhitneyu(d, o).statistic / (len(d) * len(o)))
+        L.append(f"| {n} | {auc[0]:.2f} | {auc[1]:.2f} |")
+    L.append("")
+
+    L += ["### Arm A vs Arm B, paired (exact McNemar), threshold 0.90", "",
+          "| Labels | Set | n | Arm A correct | Arm B correct | A-only | B-only | McNemar p |",
+          "|---|---|---:|---|---|---:|---:|---|"]
+    for lab, key in (("raw", "dup_raw"), ("corrected", "dup_cor")):
+        both = [r for r in rows if not r["A_na"] and not r["B_na"]]
+        for sname, S in (("both evaluable", both), ("all 49, cannot-evaluate = wrong", rows)):
+            ca = [(not r["A_na"]) and r["A_pos"] == r[key] for r in S]
+            cb = [(not r["B_na"]) and r["B_pos"] == r[key] for r in S]
+            b = sum(x and not y for x, y in zip(ca, cb)); c = sum(y and not x for x, y in zip(ca, cb))
+            L.append(f"| {lab} | {sname} | {len(S)} | {fmt(sum(ca), len(S))} | {fmt(sum(cb), len(S))} | "
+                     f"{b} | {c} | {pfmt(mcnemar(b, c))} |")
+    L += ["", "Corrected pairs, per arm:", ""]
+    for p in sorted(flip):
+        r = next(x for x in rows if x["pair_id"] == p)
+        bits = []
+        for n in arms:
+            s = "n/a" if r[f"{n}_score"] is None else f"{r[f'{n}_score']:.2f}"
+            bits.append(f"Arm {n} {s} ({'same bug' if r[f'{n}_pos'] else 'not same bug'} at 0.90)")
+        L.append(f"- {p}: " + "; ".join(bits) + f"; review {'transfers' if r['rev_pos'] else 'not transfers'}")
+    L.append("")
+    append_section(data_path("judge-baseline-results.md"), L)
+    print("appended to blind-review-results.md and judge-baseline-results.md")
+
+
+if __name__ == "__main__":
+    main()
