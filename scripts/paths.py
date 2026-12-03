@@ -53,7 +53,11 @@ FILES = {
                "never-retrieved-audit-blind.jsonl", "never-retrieved-triage-model.jsonl"],
     FIX_TRANSFER: ["canonical-fixes.jsonl", "canonical-fixes-summary.md",
                    "fix-transfer-sample.jsonl", "fix-transfer-sample.md",
-                   "review-fix-transfer.jsonl", "review-fix-transfer.md"],
+                   "review-fix-transfer.jsonl", "review-fix-transfer.md",
+                   "issue-fixes.jsonl", "hard-negative-sample.jsonl", "hard-negative-sample.md",
+                   "review-fix-transfer-blind.jsonl", "review-fix-transfer-blind.md",
+                   "BLIND-REVIEW-INSTRUCTIONS.md",
+                   "fix-transfer-blind-verdicts.jsonl"],
     ARCHIVE: ["review.jsonl", "candidates_armA_top20.jsonl"],
 }
 

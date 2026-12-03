@@ -4,3 +4,6 @@ skipped_issues.json
 matched_dupes.json
 timeline_304865.json
 CLAUDE.md
+
+# blind-review answer key lives outside the repo (~/Downloads); never commit it
+fix-transfer-blind-key*.jsonl
