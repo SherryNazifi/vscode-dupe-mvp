@@ -57,7 +57,12 @@ PR level (one unit per PR, removes the weight of large PRs): shared-fix PRs with
 
 ## 3. Hand-review sample
 
-`cofix-review-sample.jsonl` / `.md`: 15 of the 418 not-labelled bug-vs-bug pairs (also not GitHub-marked), random with seed 20261216, at most one per PR. Drawn per pair, so large PRs are more likely to appear (PR sizes in the sample: [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 13, 13, 19]). `human_verdict` is blank. Its result turns the upper bound above into an estimate.
+`cofix-review-sample.jsonl` / `.md`: 15 of the 418 not-labelled bug-vs-bug pairs (also not GitHub-marked), random with seed 20261216, at most one per PR. Drawn per pair, so large PRs are more likely to appear (PR sizes in the sample: [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 13, 13, 19]). 
+
+Verdicts (claude-model; model judgments, not human labels): different_bug 11, duplicate 3, unclear 1.
+
+- Judged duplicate: 3/15 = 20.0% (7.0–45.2%). Among evaluable (excluding unclear): 3/14 = 21.4% (7.6–47.6%).
+- Read as: of not-labelled bug-vs-bug pairs sharing a fix, roughly this share are unlabelled duplicates rather than co-fixes of different bugs. n = 15; the interval is wide.
 
 ## Caveats
 
