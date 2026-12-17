@@ -24,17 +24,17 @@ Last updated: 2026-12-16
 - A check 7/8 (53–98%); P41 fails it (A's blind test targets another behaviour than A's fix).
 - Next: P03 duplicate; more evaluable negative controls; human check of blind-test realism.
 
-## Minimal fix on blind tests, line vs hunk (2026-12-16; `minimal_fix_blind.py`)
-- Prereg `l2/preregistration-2026-12-16-line-minimal.md`; results `l2/minimal-fix-blind-results.{jsonl,md}`.
-  Greedy 1-minimal set of A's changed lines (type-checks via tsgo, A's blind test passes) → B's blind test.
-  Hunk level rerun on blind tests too (line vs hunk differ in one variable). P41 skipped.
-- B result, line | hunk: P05 passes | passes; P21 fails | fails; P18 FAILS | passes; P35, P25 pass | pass.
-  Line matches prediction 2/5 (12–77%): P05, P21, P18 miss. All validity checks passed.
-- Post-hoc (not prereg): P05 title lines kept only because each alone breaks type-checking; the
-  underline line alone → A passes, B fails (as predicted). P21: shared root cause (missing enum
-  member) but A's label and B's icon each need their own `case`. P18: B's test also rejects raw '>'.
-- Method limit: one-at-a-time line removal cannot drop interdependent groups (-/+ pairs, comments).
-  Next: group-aware reduction (ddmin or dependency-grouped lines) before any further line-level claim.
+## Minimal fix on blind tests (2026-12-16; `l2/minimal_fix_blind.py` v1, `minimal_fix_blind_v2.py` v2)
+- v1: greedy 1-minimal line removal (+ hunk rerun), prereg `preregistration-2026-12-16-line-minimal.md`,
+  results `minimal-fix-blind-results.*`. Line matched prediction 2/5 (12–77%); B, line | hunk:
+  P05 passes | passes; P21 fails | fails; P18 FAILS | passes; P35, P25 pass | pass.
+- v2: only change is search = ddmin (Zeller); prereg `preregistration-2026-12-16-ddmin.md`, results `-v2-results.*`.
+- v2 B result: P05 fails (1/10 lines; v1 passed with 5), P21 fails (same 4 lines), P35 passes
+  (1/23 lines vs v1 10), P18 fails (6/19 vs 12), P25 passes (same 13 lines).
+  Matches prediction 5/5 (57–100%); equals v1 on 4/5 (38–96%). P21/P18 predictions were made after
+  v1, so only P05 was a real test: greedy's interdependent-line limit caused the v1 P05 result.
+- Reading: co-fixes P05, P21 do not transfer at minimal level; duplicates P35, P25 do. P18 (human-checked
+  dup) fails only because B's blind test also rejects raw '>'. Next: is that check fair? more pairs.
 
 ## Blind fix-transfer set (2026-12-03; scripts and outputs in `scripts/fix_transfer/`, `data/fix_transfer/`)
 - 24 dups + 25 hard non-dups, shuffled; blind Claude review → `blind-review-results.md`.
