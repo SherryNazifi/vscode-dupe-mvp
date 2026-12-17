@@ -283,6 +283,21 @@ The next improvements should target input judgeability and defect-level reasonin
 * Review the remaining category 1 duplicate predictions to obtain a stronger precision estimate.
 * Re-run the reviewed failure set after prompt changes to measure how many genuine judge errors are recovered.
 
+## Fix-transfer study
+
+A second line of work asks whether issue A's fix also fixes issue B. True duplicates should share
+a fix; look-alikes should not. Details, numbers and caveats: [`docs/fix-transfer.md`](docs/fix-transfer.md).
+Verdicts and tests there were produced by Claude unless marked human, and n is small (2–49 pairs).
+
+* Only 66/264 canonicals (25%) have a findable fix, so this can check about a quarter of labels.
+* Blind reading: the fix transfers for 17/21 duplicates (81%) vs 4/24 hard non-duplicates (17%),
+  Fisher p < 0.0001. Two of the four non-duplicates were later human-checked as real duplicates.
+* Executable tests (L2): agree with the blind reading on 8/8 pairs, and tests written blind to the
+  group give the same results on 8/8.
+* Co-fixes (one PR fixing several issues) are 6.5% of fixing PRs and mostly different bugs. At the
+  minimal-fix level (ddmin), the two co-fixes stop transferring and the two clean duplicates still
+  transfer (5 pairs).
+
 ## Repository layout
 
 ```text
@@ -290,7 +305,7 @@ scripts/
   paths.py        where every data file lives; scripts call data_path("<file name>")
   pipeline/       production duplicate-detection pipeline (frozen)
   analysis/       duplicate-detection analyses, A/B arms, scoring
-  fix_transfer/   does the canonical's fix also fix the duplicate? (feasibility work)
+  fix_transfer/   does the canonical's fix also fix the duplicate? (l2/ = executable tests)
   experiments/    retrieval experiments (arm B, clustering, recall sweeps)
   archive/        one-off debug scripts, kept for history
 data/
@@ -301,7 +316,7 @@ data/
   judge_runs/     LLM judge outputs (top-5, top-20, per-pair, rubric arm)
   reviews/        completed human review sheets (do not edit)
   analysis/       derived analysis outputs (base rate, calibration, sweeps, audits)
-  fix_transfer/   canonical fixes, 25-pair sample, its review sheet
+  fix_transfer/   canonical fixes, blind review, judge baseline; l2/ test results, cofix/ census
   archive/        files no script uses any more
 docs/             methodology and results
 prompts/          judge prompts under test
@@ -317,3 +332,4 @@ other script needs editing.
 * [`docs/data-and-ground-truth.md`](https://github.com/SherryNazifi/vscode-dupe-mvp/blob/main/docs/data-and-ground-truth.md)
 * [`docs/taxonomy.md`](https://github.com/SherryNazifi/vscode-dupe-mvp/blob/main/docs/taxonomy.md)
 * [`docs/results.md`](https://github.com/SherryNazifi/vscode-dupe-mvp/blob/main/docs/results.md)
+* [`docs/fix-transfer.md`](https://github.com/SherryNazifi/vscode-dupe-mvp/blob/main/docs/fix-transfer.md)

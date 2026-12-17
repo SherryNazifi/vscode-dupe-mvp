@@ -3,6 +3,7 @@
 Last updated: 2026-12-16
 
 ## Fix-transfer feasibility test
+- Docs: `docs/fix-transfer.md` + README section cover all fix-transfer stages; keep in sync.
 - Canonical fixes 66/264 (25.0%, 20.2–30.6). 25-pair sample, Claude-filled review (model, not
   human; CLAUDE.md exception): usable 20/25 = 80% (61–91%).
 
